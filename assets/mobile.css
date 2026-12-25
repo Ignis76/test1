@@ -1,0 +1,133 @@
+/* Phone layout, loaded up to 760px */
+:root{--gutter:6vw;--gold:#edcda2;--deep:#101e1a;--bar:clamp(56px,8svh,70px)}
+.mast,.mast.scrolled,.inner .mast,.stay .mast{
+ --peak:clamp(27px,8vw,36px);grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+ padding:0 5vw;gap:0;height:var(--bar)
+}
+.mast-side:after,.mast .reserve-link:after,.mast .wide-label{display:none}
+.mast-side:last-child{justify-content:end}
+.mast #menu{width:auto;gap:9px}
+.mast #menu span,.mast .phone-label,.mast .reserve-link svg{display:block}
+.mast #menu i{width:22px}
+.mast #menu,.mast .reserve-link,.mast #history{font-size:11px;letter-spacing:.09em}
+.mast .reserve-link{display:flex;align-items:center;gap:6px;padding-inline:11px;min-height:44px}
+.mast .reserve-link:before{content:"";position:absolute;inset:4px 0;border-radius:30px;border:1px solid var(--metal);opacity:.7}
+.mast .reserve-link svg{width:14px;height:14px}
+#nav[open]{display:flex;flex-direction:column;background:var(--deep);align-items:stretch}
+#nav .close{top:15px;color:var(--gold);border:1px solid #edcda249;font-size:32px}
+#nav nav{margin:82px 7vw 30px;font-size:clamp(26px,7.5vw,42px)}
+#nav nav a{padding:clamp(13px,2.25svh,24px) 0;gap:17px;border-color:#edcda237}
+#nav nav a:before{font-size:11px;color:var(--gold)}
+#nav img{flex:1;min-height:130px;object-position:center 62%;mask-image:linear-gradient(transparent,#000 45%)}
+footer{padding:42px var(--gutter) calc(32px + env(safe-area-inset-bottom));border-top:1px solid #edcda22b}
+footer h2{color:var(--gold);font:normal 8vw Tenor;margin-bottom:20px}
+footer .links{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;max-width:none}
+footer .links a{display:flex;align-items:center;min-height:44px}
+footer .circle{bottom:28px;right:6vw;width:44px;height:44px}
+footer p{margin-top:26px}
+@media(max-width:359px){.mast #menu span{display:none}.mast #menu{width:44px}.mast .reserve-link{padding-inline:8px}}
+/* Keep the heading and its invitation together throughout the descent. */
+@media(orientation:portrait) and (min-height:480px){
+ #winter .hero-brand{--size:min(14.6vw,7.35svh);--center:max(22.5%,118px)}
+ #winter .hero-brand::before{
+  inset:0 -15%;
+  background:radial-gradient(ellipse 65% 25% at 50% 27%,#06100eeb 0%,#0c1512c4 42%,transparent 100%)
+ }
+ #winter .title{top:var(--center);text-shadow:none}
+ #winter .title h1{font:normal var(--size)/1.12 Tenor;letter-spacing:.07em;padding:0;color:#fff9ed}
+ #winter .title h1>span{display:block;padding-left:.07em}
+ #winter .title h1>span:first-child{
+  display:flex;justify-content:center;align-items:center;
+  color:#f4d7a9;font-size:.52em;letter-spacing:.36em;padding:0 0 .4em .36em
+ }
+ #winter .title h1>span:first-child::before,#winter .title h1>span:first-child::after{
+  content:"";height:1px;width:1.6em;background:linear-gradient(90deg,transparent,#e7c392);margin-right:.62em
+ }
+ #winter .title h1>span:first-child::after{rotate:180deg;margin:0 0 0 .26em}
+ #winter .title p{
+  font:500 clamp(14px,3.95vw,18px)/1.4 Manrope;text-transform:none;
+  color:#fff7e9;letter-spacing:.035em;margin-top:clamp(7px,1.45svh,16px)
+ }
+ #winter .hero-scroll{
+  top:calc(var(--center) + var(--size) + 3.7svh);
+  display:grid;justify-items:center;gap:9px;min-height:48px;
+  padding:8px 16px;color:#ffe4bc;text-shadow:none;
+  font:400 clamp(12px,3.45vw,17px)/1.3 Tenor;letter-spacing:.13em
+ }
+ #winter .hero-scroll>span{gap:1em}
+ #winter .hero-scroll span:before,#winter .hero-scroll span:after{display:none}
+ #winter .hero-scroll .join{display:grid;place-items:center;font-size:0}
+ #winter .hero-scroll .join:before{
+  content:"";display:block;width:5px;height:5px;rotate:45deg;background:#edcda2
+ }
+ #winter .hero-scroll svg{width:20px;height:10px}
+ #winter .hero-scroll:active{color:white}
+ @media(prefers-reduced-motion:reduce){#winter .hero-scroll svg{animation:none}}
+}
+#winter .facts{width:88%;gap:0;border-radius:18px;border:1px solid #edd4af55;background:#0b1917b8;backdrop-filter:blur(18px);overflow:hidden}
+#winter .facts div{aspect-ratio:auto;display:flex;gap:7px;align-items:center;justify-content:center;flex-direction:column;background:none;backdrop-filter:none;border:0;border-radius:0;font-size:clamp(11px,3.1vw,14px);padding:22px 3px}
+#winter .facts div:nth-child(even){border-left:1px solid #edd4af36}
+#winter .facts div:nth-child(n+3){border-top:1px solid #edd4af36}
+#winter .facts strong{position:static;translate:none;color:var(--gold);font:normal clamp(24px,7vw,36px)/1.1 Tenor}
+.mountain-story{--day-fade:clamp(110px,18svh,180px)}
+.cinema main .pass-copy p,.cinema main .pass-caption p{font:500 15px/1.65 Manrope;text-wrap:pretty}
+.pass-times button{min-height:48px;font-size:clamp(11px,3vw,14px);gap:6px}
+.pass-link{min-height:44px}
+.choices a{aspect-ratio:.88;border-radius:16px}
+.choices a span{font-size:clamp(26px,7.6vw,40px)}
+.choices a small{font-size:12px}
+.choices a svg{width:44px;bottom:9%}
+main details summary{min-height:62px;font-size:17px;line-height:1.35;gap:15px}
+main details p{line-height:1.6}
+.lodge-list .cabin{text-align:left;padding:0 6vw clamp(21px,3.6svh,38px)}
+.cabin::before{background:linear-gradient(#08161250,transparent 30%,#07141057 52%,#081611eb 91%,#0d1c19)}
+.lodge-list main .cabin h2{font-size:clamp(30px,9.3vw,49px);letter-spacing:-.035em;text-transform:none;margin:0 0 10px;padding:0}
+.cabin-facts{justify-content:start;font-size:clamp(12px,3.45vw,16px);gap:.7em}
+.cabin-facts span+span::before{margin-right:.7em}
+.cabin-mark{position:absolute;right:0;top:0}
+.cabin-mark:before,.cabin-mark:after{display:none}
+.cabin-copy{position:relative}
+.cabin .shell-text-link{margin-top:14px;font-size:14px}
+.stay-rate .shell-button,.shell-button,.sheet .action{border-radius:10px;min-height:50px}
+.shell-page .shell-hero-bottom{
+ grid-template-columns:1fr 1fr 1.08fr;align-items:start;
+ background:linear-gradient(#08151191,#081511cf);border:1px solid #edcda244;
+ padding:17px 8px 8px;border-radius:18px;backdrop-filter:blur(12px)
+}
+.shell-stat{height:100%;padding:0 2px}
+.shell-stat small{font-size:clamp(10px,2.7vw,12px);letter-spacing:0;line-height:1.35}
+.shell-stat strong{font-size:clamp(18px,5.3vw,30px)}
+@media(max-width:360px){.shell-stat small{font-size:10px;text-transform:none}}
+.stay #more{font-size:clamp(28px,8.3vw,50px);letter-spacing:.01em;text-transform:none;gap:10px}
+.stay #more svg{flex:none}
+.stay .month strong{font-size:clamp(15px,4.4vw,19px)}
+.shell-gallery-nav{grid-template-columns:44px minmax(0,1fr) 44px;gap:7px}
+.shell-round,.viewer-controls button,.viewer-close{width:44px;height:44px;border:1px solid #edcda258;border-radius:50%}
+.shell-thumbnails{gap:4px}
+.shell-thumbnails button{min-height:44px}
+.viewer-controls{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+.shell-date-form input,.sheet input,.sheet textarea{font-size:16px}
+.stay .suite{padding:calc(var(--bar) + 25px) 1vw 20px}
+#house button{font-size:12px;border-radius:10px}
+.stay .sheet{border-radius:22px;padding:24px 4.5vw;background:#f6f7f3}
+.stay .sheet h1{font-size:clamp(23px,6.6vw,35px)}
+.month button,.count button{height:44px;width:44px;flex-shrink:0}
+#days button{min-height:44px}
+.datebar strong{font-size:clamp(12px,3.4vw,15px)}
+.inner main{padding-top:var(--bar);background:var(--deep);color:#f3f1e9}
+.inner .detail{padding:0;display:flex;gap:0;flex-direction:column}
+.inner .detail>img{order:-1;height:clamp(210px,37svh,420px);mask-image:linear-gradient(#000 45%,transparent)}
+.inner .detail>div{position:relative;margin-top:-60px;padding:0 7vw 50px}
+.inner .detail small,.inner #rules small{color:var(--gold);letter-spacing:.15em}
+.inner .detail h1,.inner main h2{font:normal clamp(32px,9vw,48px)/1.12 Tenor;letter-spacing:-.03em;color:var(--gold);text-transform:none;margin:20px 0}
+.inner .detail h1{font-size:clamp(44px,13vw,68px)}
+.inner .detail h2{margin-top:40px}
+.inner .detail p,.inner .faq p{font:500 16px/1.65 Manrope;color:#e8ebeae0}
+.inner .line{color:var(--gold);min-height:44px;padding:0}
+.inner #rules,.inner .faq{padding:32px 7vw 52px}
+.inner #rules li,.inner details{border-color:#edcda240}
+.inner #rules li{font-size:16px;line-height:1.45}
+@media(max-height:540px){
+ #winter .facts{grid-template-columns:repeat(2,1fr)}
+ .cinema main .pass-caption p{font-size:13px;line-height:1.4}
+}

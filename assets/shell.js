@@ -73,33 +73,7 @@
   }
   showPhoto(0);
 
-  const form = document.querySelector('.shell-date-form');
-  const { arrival, departure } = form.elements;
-  const price = Number(form.dataset.price);
-  const total = document.querySelector('#shell-total');
-  const priceLabel = document.querySelector('#shell-price-label');
-  const nightCount = document.querySelector('#shell-night-count');
-  const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Almaty' }).format(new Date());
-  const formatPrice = value => value.toLocaleString('ru-RU') + ' ₸';
 
-  arrival.min = today;
-  departure.min = today;
-  function calculate() {
-    if (arrival.value) {
-      departure.min = new Date(arrival.valueAsNumber + 86400000).toISOString().slice(0, 10);
-      if (departure.value && departure.value < departure.min) departure.value = departure.min;
-    } else {
-      departure.min = today;
-    }
-
-    const nights = (departure.valueAsNumber - arrival.valueAsNumber) / 86400000;
-    const valid = arrival.validity.valid && departure.validity.valid && nights > 0;
-    priceLabel.textContent = valid ? 'Стоимость проживания' : 'Стоимость за ночь';
-    nightCount.textContent = valid ? 'Ночей - ' + nights : '';
-    total.textContent = formatPrice(valid ? nights * price : price);
-  }
-  form.addEventListener('input', calculate);
-  calculate();
 
   if (!motionPreference.matches && 'IntersectionObserver' in window) {
     const targets = document.querySelectorAll('[data-shell-reveal]');

@@ -1,13 +1,16 @@
 <!doctype html>
 <html lang="ru">
-<head>
+<head><script defer src="demo.js?v=1"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shell House - Lesnoy Pereval</title>
 <link rel="icon" href="assets/summit.webp">
 <link rel="stylesheet" href="style.css?v=dfd6b928e044">
 <script src="site.js?v=39467627d08a" defer></script>
-<link rel="stylesheet" href="assets/main.css?v=23049d114b0d"><script src="assets/shell.js?v=6bb7b49a43f0" defer></script><link rel="stylesheet" href="assets/header.css?v=a0f9f5d0e762"><link rel="stylesheet" href="assets/shell.css?v=0e2d2e7ad3c3"></head>
+<link rel="stylesheet" href="assets/main.css?v=23049d114b0d"><script src="assets/shell.js?v=inline1" defer></script><link rel="stylesheet" href="assets/header.css?v=classic4"><link rel="stylesheet" href="assets/shell.css?v=0e2d2e7ad3c3"><link rel="stylesheet" href="assets/mobile.css?v=224d2341997e" media="(max-width: 760px)">
+<link rel="stylesheet" href="assets/booking.css?v=cream5">
+<script defer src="booking.js?v=preview1"></script>
+<link rel="stylesheet" href="assets/offer.css"><script defer src="offer.js?v=pair"></script><script defer src="season.js?v=preview1"></script></head>
 <body id="top" class="cinema shell-page">
 <svg width="0" height="0" style="position:absolute"><symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12H22M13 3L22 12L13 21" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol></svg>
 <header class="mast">
@@ -18,7 +21,7 @@
   <a class="brand" aria-label="Lesnoy Pereval - главная" href="index.html"><img src="assets/summit.webp" alt="Lesnoy Pereval"></a>
   <div class="mast-side">
     <a class="section-link" href="guide.html">Гостям</a>
-    <a class="reserve-link" href="booking.html?house=dawn">Забронировать <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a class="reserve-link" href="#calculate"><span class="wide-label">Забронировать</span><span class="phone-label" hidden>Бронь</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </div>
 </header>
 <main class="shell-main">
@@ -63,7 +66,6 @@
           <div><span>Душ и санузел</span><small>Внутри домика</small></div>
         </div>
       </div>
-      <a class="shell-text-link" href="houses.html#compare">Сравнить домики <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
     <div class="shell-gallery" id="gallery" data-shell-reveal aria-label="Фотографии Shell House">
       <div class="shell-gallery-stage">
@@ -97,20 +99,11 @@
 
   <section class="shell-reservation shell-wrap" id="calculate">
     <div class="shell-date-intro" data-shell-reveal>
-      <h2>Когда вы<br>приедете?</h2>
+      <h2>Когда вы <br>приедете?</h2>
       <p class="shell-lead">Shell House / 28 м² / до 2 гостей</p>
+      <a class="shell-text-link" href="pine.html#calculate">Перейти к A-frame ↗</a>
     </div>
-    <form class="shell-date-form" data-shell-reveal data-price="55000" action="booking.html" method="get">
-      <input type="hidden" name="house" value="dawn">
-      <div class="shell-fields">
-        <label>Дата заезда<input type="date" name="arrival" required></label>
-        <label>Дата выезда<input type="date" name="departure" required></label>
-      </div>
-      <label>Гости<select name="guests"><option value="1">1 гость</option><option value="2" selected>2 гостя</option></select></label>
-      <div class="shell-price"><div><span id="shell-price-label">Стоимость за ночь</span><small id="shell-night-count"></small></div><output aria-live="polite" id="shell-total">55 000 ₸</output></div>
-      <button class="shell-button" type="submit">К бронированию <svg aria-hidden="true"><use href="#arrow"/></svg></button>
-      <p class="shell-disclaimer">Цена и календарь демонстрационные. Точные даты и стоимость подтвердит администратор. <a href="contacts.html">Связаться</a></p>
-    </form>
+    <div data-room="dawn"></div>
   </section>
 
   <div class="shell-forest">
@@ -144,5 +137,5 @@
       <button type="button" aria-label="Вперёд"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
     </div>
   </dialog>
-</main><footer><h2>Lesnoy Pereval</h2><div class="links"><a href="index.html">Главная</a><a href="houses.html">Домики</a><a href="booking.html">Бронирование</a><a href="guide.html">Гостям</a><a href="contacts.html">Контакты</a></div><p>Алматы, Казахстан</p><a href="https://www.instagram.com/lesnoy_pereval/" target="_blank" rel="noopener">Instagram @lesnoy_pereval ↗</a><a class="circle" href="#top" aria-label="Наверх"><svg><use href="#arrow"/></svg></a></footer>
-<dialog id="nav" aria-label="Меню"><button class="close" aria-label="Закрыть">×</button><nav><a href="index.html">Главная</a><a href="houses.html">Домики</a><a href="booking.html">Бронирование</a><a href="guide.html">Гостям</a><a href="contacts.html">Контакты</a></nav><img src="assets/pine.jpg" alt=""></dialog></body></html>
+</main><footer><h2>Lesnoy Pereval</h2><div class="links"><a href="index.html">Главная</a><a href="houses.html">Домики</a><a href="#calculate">Бронирование</a><a href="guide.html">Гостям</a><a href="contacts.html">Контакты</a></div><p>Алматы, Казахстан</p><a href="https://www.instagram.com/lesnoy_pereval/" target="_blank" rel="noopener">Instagram @lesnoy_pereval ↗</a><a class="circle" href="#top" aria-label="Наверх"><svg><use href="#arrow"/></svg></a></footer>
+<dialog id="nav" aria-label="Меню"><button class="close" aria-label="Закрыть">×</button><nav><a href="index.html">Главная</a><a href="houses.html">Домики</a><a href="#calculate">Бронирование</a><a href="guide.html">Гостям</a><a href="contacts.html">Контакты</a><a href="admin.html" target="_blank" rel="noopener">Админка</a></nav><img src="assets/pine.jpg" alt=""></dialog></body></html>

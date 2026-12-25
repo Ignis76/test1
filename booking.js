@@ -1,5 +1,39 @@
+(()=>{
+const slot=document.querySelector('[data-room]')
+slot.innerHTML=`<section class="sheet" aria-labelledby="headline">
+<div class="sheet-top"><h3 id="headline">Бронирование</h3><small id="progress">01 / 02</small></div>
+<form id="stay">
+<div id="plan">
+<div class="datebar">
+<button type="button" id="checkin"><span>Заезд</span><strong>Выбрать дату</strong></button>
+<svg><use href="#arrow"/></svg>
+<button type="button" id="checkout"><span>Выезд</span><strong>Выбрать дату</strong></button>
+</div>
+<div class="calendar">
+<div class="month"><button type="button" aria-label="Предыдущий месяц" id="earlier"><svg><use href="#arrow"/></svg></button><strong></strong><button type="button" aria-label="Следующий месяц" id="later"><svg><use href="#arrow"/></svg></button></div>
+<div id="days"></div>
+</div>
+<div class="count"><span>Гости</span><div><button type="button" id="less" aria-label="Уменьшить число гостей">-</button><output id="guests">2</output><button type="button" id="plus" aria-label="Увеличить число гостей">+</button></div></div>
+</div>
+<fieldset id="contacts" hidden disabled>
+<div class="trip-room"><img alt="" width="76" height="76"><div><strong></strong><small></small></div></div>
+<div class="trip-grid">
+<button type="button" class="edit"><span>Заезд<b id="arrival"></b></span><span>Выезд<b id="departure"></b></span><u>Изменить даты</u></button>
+<label>Гости<select id="party"></select></label>
+<label>Ваше имя<input id="guestName" autocomplete="given-name" placeholder="Имя" maxlength="80" required></label>
+<label class="full">Номер телефона<input type="tel" id="phone" autocomplete="tel" placeholder="+7 (___) ___-__-__" maxlength="25" required></label>
+<label class="full">Пожелания (необязательно)<textarea id="wishes" rows="2" maxlength="500" placeholder="Например, приедем с питомцем"></textarea></label>
+</div>
+<div class="bill"><div><span id="rate"></span><span id="subtotal"></span></div><div>Дополнительные сборы<span>0 ₸</span></div></div>
+<label class="permission"><input type="checkbox" id="consent" required><span>Согласен сохранить демонстрационную заявку только в этом браузере. Используйте вымышленные данные.</span></label>
+</fieldset>
+<div id="sum" aria-live="polite"></div>
+<p role="alert"></p>
+<button type="submit" class="action" disabled><span>Продолжить</span><svg><use href="#arrow"/></svg></button>
+</form><div class="sheet-foot"><small>Демо-режим</small><button id="history" type="button">Мои брони</button></div>
+<section id="mine" hidden></section></section>`
 const $=selector=>document.querySelector(selector)
-const form=$('#stay'), house=$('#house'), guests=$('#guests'), error=$('[role=alert]')
+const form=$('#stay'), guests=$('#guests'), error=$('#stay [role=alert]')
 const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Almaty'}).format(new Date())
 let month=new Date(today.slice(0,7)+'-01T00:00Z')
 let rooms=[], start='', end='', room, ready=false, page='plan'
@@ -7,88 +41,69 @@ const stamp=d=>d.toISOString().slice(0,10)
 const local=d=>d.split('-').reverse().join('.')
 const price=n=>n.toLocaleString('ru-RU')+' ₸'
 const nights=()=> (Date.parse(end)-Date.parse(start))/86400000
-const key='lesnoy-demo:'+new URL('.', location.href).pathname
-let mine=[]
-function refresh(){
- const items=JSON.parse(localStorage.getItem(key)||'[]')
- mine=Array.isArray(items)?items:[]
+let mine=[],busy=[],sending=false
+async function refresh(){
+ const r=await demoApi('/api/rooms')
+ if(!r.ok)throw Error('Сервер бронирования недоступен')
+ const data=await r.json()
+ mine=data.mine
+ busy=data.busy.filter(x=>x.cabin===room.id)
  ready=true
 }
-function save(items){
- localStorage.setItem(key,JSON.stringify(items))
- refresh()
+function available(a,b){
+ return [1,2,3].some(u=>!busy.some(x=>x.unit===u&&x.arrival<b&&x.departure>a))
 }
-window.addEventListener('storage',event=>{
- if(event.key!==key&&event.key!==null)return
- refresh()
- draw()
- if(page==='mine')showMine()
-})
 function animate(el,x=0,y=12){
  if(!reduced.matches)el.animate([{opacity:0,transform:'translate('+x+'px,'+y+'px)'},{opacity:1,transform:'translate(0,0)'}],{duration:530,easing:'cubic-bezier(.19,.76,.16,1)'})
 }
 function setPage(next,scroll=true){
+ const panel=$('.sheet')
+ const before=panel.offsetHeight
  const history=next==='mine'
  page=next
  error.textContent=''
  form.hidden=history
  $('#plan').hidden=next!=='plan'
- $('#contacts').hidden=next!=='contacts'
+ $('#contacts').hidden=$('#contacts').disabled=next!=='contacts'
+ slot.classList.toggle('review',next==='contacts')
+ if(next!=='mine')draw()
  $('#mine').hidden=!history
- $('#headline').textContent=history?'Мои брони':next==='contacts'?'Проверка дат':'Бронирование'
+ $('#headline').textContent=history?'Мои брони':next==='contacts'?'Ваша поездка':'Бронирование'
  $('#progress').textContent=history?String(mine.length).padStart(2,'0'):next==='plan'?'01 / 02':'02 / 02'
  $('#history').textContent=history?'К календарю':'Мои брони'
- $('.action span').textContent=next==='contacts'?'Сохранить тестовую бронь':'Продолжить'
- animate($('#'+next),next==='plan'?-25:25,0)
- animate($('#headline'))
- if(scroll&&matchMedia('(max-width:900px)').matches)$('.sheet').scrollIntoView({block:'start'})
+ $('#stay .action span').textContent=next==='contacts'?'Сохранить демо-заявку':'Продолжить'
+ const after=panel.offsetHeight
+ const top=panel.getBoundingClientRect().top
+ if(!reduced.matches){
+  const easing='cubic-bezier(.22,.7,.2,1)'
+  panel.animate([{height:before+'px'},{height:after+'px'}],{duration:500,easing})
+  for(const part of [$('.sheet-top'),$('#'+next),$('#sum'),$('.sheet-foot'),$('.action')]){
+   part.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],
+     {duration:450,delay:80,fill:'backwards',easing})
+  }
+ }
+ if(scroll&&(top<72||top>innerHeight*.42)){
+  window.scrollTo({top:window.scrollY+top-88,behavior:reduced.matches?'instant':'smooth'})
+ }
 }
 function showMine(saved=false){
  const list=$('#mine')
  list.replaceChildren()
  const message=document.createElement('p')
  message.className='fine'
- message.textContent=saved?'Тестовая бронь сохранена в этом браузере. Эти даты можно выбрать снова.':mine.length?'Тестовые брони в этом браузере.':'У вас пока нет сохранённых бронирований.'
+ message.textContent=saved?'Заявка сохранена. Подтвердите её в админке этого браузера.':mine.length?'Заявки с этого устройства':'Заявок пока нет'
  list.append(message)
- for(const item of mine){
+ for(const x of mine){
   const line=document.createElement('div')
   line.className='ticket'
   const name=document.createElement('h3')
-  name.textContent=rooms.find(r=>r.id===item.cabin)?.name||item.name
-  const summary=local(item.arrival)+' - '+local(item.departure)+'\n'+price(item.total)+' / № '+item.code.slice(0,8)
-  const actions=document.createElement('div')
-  const cancel=document.createElement('button'),back=document.createElement('button')
-  back.hidden=true
-  back.textContent='Оставить'
-  back.onclick=()=>{back.hidden=true;cancel.textContent='Отменить бронь'}
-  cancel.textContent='Отменить бронь'
-  cancel.onclick=()=>{
-   if(back.hidden){
-    back.hidden=false
-    cancel.textContent='Подтвердить отмену'
-    return
-   }
-   actions.inert=true
-   try{
-    refresh()
-    save(mine.filter(x=>x.code!==item.code))
-    draw()
-    showMine()
-   }catch{message.textContent='Не удалось обновить данные. Проверьте доступ к хранилищу браузера.'}
-   finally{actions.inert=false}
-  }
-  actions.append(cancel,back)
-  line.append(name,summary,actions)
+  name.textContent=rooms.find(r=>r.id===x.cabin).name+(x.unit?' №'+x.unit:'')
+  line.append(name,local(x.arrival)+' - '+local(x.departure)+' · '+price(x.total)+'\n'+({new:'На рассмотрении',confirmed:'Подтверждено',cancelled:'Отменено'})[x.status])
   list.append(line)
  }
- const close=document.createElement('button')
- close.className='outline'
- close.textContent='К календарю'
- close.onclick=()=>setPage('plan')
- list.append(close)
  setPage('mine')
 }
-$('#history').onclick=()=>{page==='mine'?setPage('plan'):showMine()}
+$('#history').onclick=async()=>{try{await refresh();page==='mine'?setPage('plan'):showMine()}catch{error.textContent='Нет связи с сервером'}}
 function setGuests(n){
  guests.value=Math.max(1,Math.min(n,room.guests))
  $('#less').disabled=Number(guests.value)<=1
@@ -97,26 +112,6 @@ function setGuests(n){
 }
 $('#less').onclick=()=>setGuests(Number(guests.value)-1)
 $('#plus').onclick=()=>setGuests(Number(guests.value)+1)
-function choose(selected){
-
- const switching=room&&room!==selected
- room=selected
- if(page!=='plan')setPage('plan',false)
- error.textContent=''
- setGuests(Number(guests.value))
- for(const [i,btn] of [...house.children].entries()){
-  btn.setAttribute('aria-pressed',rooms[i]===room)
-  $('.backdrop').children[i].classList.toggle('active',rooms[i]===room)
- }
- $('#name').textContent=room.name
- $('#more').href=room.id+'.html'
- $('#view').textContent=room.view
- $('#info').textContent=room.area+' м²  /  До '+room.guests+' гостей  /  '+price(room.price)+' за ночь'
- if(start&&!end)start=''
- animate($('#caption'),0,28)
- if(switching)history.replaceState(null,'','booking.html?house='+room.id)
- draw()
-}
 function draw(){
  if(!room)return
  $('#earlier').disabled=stamp(month).slice(0,7)<=today.slice(0,7)
@@ -136,7 +131,7 @@ function draw(){
   btn.textContent=date.getUTCDate()
   if(date.getUTCDate()===1)btn.style.gridColumnStart=(date.getUTCDay()+6)%7+1
   btn.setAttribute('aria-label',local(d))
-  btn.disabled=d<today
+  btn.disabled=d<today||!(start&&!end&&d>start?available(start,d):available(d,stamp(new Date(+date+86400000))))
   if(d===start||d===end)btn.className='chosen'
   else if(start&&d>start&&d<end)btn.className='range'
   if(d===today)btn.classList.add('today')
@@ -160,10 +155,10 @@ function draw(){
  $('#checkout').classList.toggle('focused',!!start&&!end)
  $('#checkin').classList.toggle('focused',!start)
  const label=document.createElement('span'),total=document.createElement('strong')
- label.textContent=end?'Ночей - '+nights():start?'Выберите дату выезда':'Выберите дату заезда'
+ label.textContent=page==='contacts'?'Итого':end?'Ночей - '+nights():start?'Выберите дату выезда':'Выберите дату заезда'
  total.textContent=end?price(nights()*room.price):''
  $('#sum').replaceChildren(label,total)
- $('.action').disabled=!end||!ready
+ $('#stay .action').disabled=!end||!ready||sending||!available(start,end)
 }
 $('#days').onpointerleave=()=>document.querySelectorAll('.previewed').forEach(el=>el.classList.remove('previewed'))
 $('#checkin').onclick=()=>{
@@ -179,48 +174,83 @@ for(const [id,step] of [['#earlier',-1],['#later',1]])$(id).onclick=()=>{
  animate($('.month strong'),step*20,0)
 }
 $('.edit').onclick=()=>setPage('plan')
-form.onsubmit=e=>{
+$('#party').onchange=e=>setGuests(Number(e.target.value))
+const guestName=$('#guestName'),phone=$('#phone')
+guestName.oninput=()=>guestName.setCustomValidity(guestName.value.trim()?'':'Укажите имя')
+phone.oninput=()=>phone.setCustomValidity(/^\+?[0-9]{7,15}$/.test(phone.value.replace(/[ ()-]/g,''))?'':'Проверьте номер телефона')
+form.onsubmit=async e=>{
  e.preventDefault()
  if(!end||!ready)return
  if(page==='plan'){
-  $('#summary').textContent='Домик «'+room.name+'» / Гостей - '+guests.value+'\n'+local(start)+' - '+local(end)
+  $('.trip-room img').src=room.id==='pine'?'assets/af-outside.webp':'assets/dawn-wide.jpg'
+  $('.trip-room strong').textContent=room.name
+  $('.trip-room small').textContent='До '+room.guests+' гостей · '+room.area+' м² · '+price(room.price)+' за ночь'
+  $('#party').replaceChildren(...Array.from({length:room.guests},(_,i)=>new Option((i+1)+(i?' гостя':' гость'),i+1)))
+  $('#party').value=guests.value
+  $('#arrival').textContent=local(start)
+  $('#departure').textContent=local(end)
+  const unit=new Intl.PluralRules('ru').select(nights())
+  $('#rate').textContent=price(room.price)+' × '+nights()+' '+({one:'ночь',few:'ночи',many:'ночей'})[unit]
+  $('#subtotal').textContent=price(room.price*nights())
   setPage('contacts')
   return
  }
+ if(sending)return
+ sending=true
+ draw()
  try{
-  refresh()
-  const item={code:crypto.randomUUID(),name:room.name,cabin:room.id,
-    arrival:start,departure:end,total:nights()*room.price,guests:Number(guests.value)}
-  save([item,...mine])
-  start=end=''
-  draw()
+  const data={consent:$('#consent').checked,cabin:room.id,guestName:guestName.value.trim(),phone:phone.value.trim(),wishes:$('#wishes').value.trim(),arrival:start,departure:end,guests:Number(guests.value)}
+  const res=await demoApi('/api/request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+  if(!res.ok){
+   const msg=(await res.json()).error
+   await refresh()
+   if(res.status===409){start=end='';setPage('plan')}
+   error.textContent=msg
+   return
+  }
+  form.reset();setGuests(room.guests);start=end=''
+  await refresh().catch(()=>{})
   showMine(true)
- }catch{
-  error.textContent='Не удалось сохранить бронь. Разрешите хранение данных сайта в браузере.'
- }
+ }catch{error.textContent='Проверьте связь и раздел «Мои брони» перед повторной отправкой.'}
+ finally{sending=false;draw()}
 }
 async function init(){
  rooms=await (await fetch('cabins.json?v=0a6db4cc6527')).json()
  const params=new URLSearchParams(location.search)
- rooms.forEach(r=>{
-  const button=document.createElement('button'),img=document.createElement('img')
-  img.src=r.id==='pine'?'assets/af-outside.webp':'assets/'+r.id+'-wide.jpg'
-  img.alt=''
-  const label=document.createElement('span'); label.append(r.name,document.createElement('br'),r.area+' м²'); button.append(img,label)
-  button.onclick=()=>choose(r)
-  house.append(button)
- })
- choose(rooms.find(x=>x.id===params.get('house'))||rooms[0])
- refresh()
+ room=rooms.find(r=>r.id===slot.dataset.room)
+ setGuests(room.guests)
+ await refresh()
  const a=params.get('arrival'),b=params.get('departure')
  const valid=d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&stamp(new Date(d))===d
- if(params.get('house')===room.id&&valid(a)&&valid(b)&&b>a&&a>=today){
+ if(params.get('house')===room.id&&valid(a)&&valid(b)&&b>a&&a>=today&&available(a,b)){
   setGuests(Number(params.get('guests'))||2)
   month=new Date(a.slice(0,7)+'-01T00:00Z')
   start=a;end=b
-  history.replaceState(null,'','booking.html?house='+room.id)
+  history.replaceState(null,'',room.id+'.html#calculate')
  }
  draw()
 }
-init().catch(()=>error.textContent='Не удалось загрузить календарь. Проверьте подключение и доступ к хранилищу браузера.')
+async function syncAvailability(){
+ if(!ready||sending||document.hidden)return
+ const previous=JSON.stringify(busy),orders=JSON.stringify(mine)
+ try{
+  await refresh()
+  if(page==='mine'){
+   if(orders!==JSON.stringify(mine))showMine()
+   return
+  }
+  if(previous===JSON.stringify(busy))return
+  if(start&&!available(start,end||stamp(new Date(Date.parse(start)+86400000)))){
+   start=end=''
+   setPage('plan',false)
+   error.textContent='Эти даты уже заняты. Выберите другие даты.'
+  }else draw()
+ }catch{}
+}
+watchDemo(syncAvailability)
+document.addEventListener('visibilitychange',syncAvailability)
+init().catch(()=>error.textContent='Не удалось загрузить календарь. Разрешите локальное хранение данных.')
 
+
+})()
+document.querySelector('#nav a[href="#calculate"]')?.addEventListener('click',()=>document.querySelector('#nav').close())

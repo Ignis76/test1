@@ -82,3 +82,14 @@
  .mast,.mast.scrolled,.inner .mast,.stay .mast{--peak:min(10vw,34px);height:56px}
  .hero-scroll{top:39%;gap:3px;font-size:10px;padding:0 12px}
 }
+
+.hero-scroll .phone-types{display:none}
+@media(max-width:760px) and (orientation:portrait) and (min-height:480px){
+ .hero-scroll .desktop-types{display:none}
+ .hero-scroll .phone-types{display:flex}
+}
+@media(min-width:901px){
+ .mast:not(.scrolled){--peak:clamp(42px,min(4vw,7svh),76px)}
+ .mast #menu,.mast .mast-side a,.mast #history{font-size:clamp(12px,.8vw,16px)}
+ .hero-scroll{font-size:clamp(12px,.86vw,17px)}
+}
