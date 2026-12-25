@@ -1,0 +1,30 @@
+.builder{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(350px,1fr);gap:5%;border-top:1px solid #ded7cb;padding-top:28px}
+.builder h3{font:22px Tenor;margin:24px 0 12px}
+.builder label{font-size:14px;min-width:0}
+.builder textarea{width:100%;margin-top:6px;border:1px solid #dbd4c7;border-radius:9px;padding:12px;font:16px Manrope;resize:vertical}
+.layouts,.fields,.palettes,.upload{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.fields,.upload{grid-template-columns:1fr 1fr}
+.fields label{margin:6px 0}
+.builder input{accent-color:#875934}
+.builder input[type=range]{padding:0}
+.layouts label{position:relative;text-align:center;border:1px solid #ddd3c4;padding:8px;border-radius:12px;cursor:pointer;margin-bottom:0;font-size:13px}
+.layouts input,.upload input[type=file]{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer}
+.layouts label:has(:checked){border-color:#774e32;background:#fbf1e3;box-shadow:0 0 0 1px #774e32}
+.layouts i{display:block;border-radius:6px;height:65px;margin-bottom:6px;background:linear-gradient(#0001,#0007),url(valley.png) center/cover}
+.layouts .classic{border-bottom:24px solid #dcc7a7}
+.layouts .arch{border-radius:60px 60px 0 0;margin-inline:16%}
+.layouts .side{border-right:32px solid #dcc7a7}
+.upload label{position:relative;overflow:hidden;background:#efe4d3;border-radius:9px;text-align:center;margin:0;padding:12px}
+.upload label:focus-within,.layouts label:focus-within{outline:2px solid #ac784d}
+.upload button{font-size:13px}
+.upload button:disabled{opacity:.4}
+.palettes button{font-size:12px;padding:12px 2px}
+.palettes i{display:inline-block;width:9px;height:9px;border-radius:100%;margin-right:6px}
+.builder .tone{display:flex;align-items:center;gap:10px}
+.builder label input[type=color]{width:40px;height:36px;margin:0;padding:3px;cursor:pointer}
+.proof{position:sticky;top:24px;align-self:start;min-width:0}
+.stage{background:linear-gradient(#18151055,#18151099),url(forest.jpg) center/cover;padding:18px;border-radius:18px;margin-top:10px}
+#offer-preview{max-width:350px;margin:12px auto}
+.proof>button{width:100%;min-height:48px}
+#fileInfo,#hint{display:block;overflow-wrap:anywhere;margin-top:8px}
+@media(max-width:940px){.builder{grid-template-columns:1fr;gap:20px}.proof{position:static}.stage{padding:8px}.layouts,.palettes{grid-template-columns:1fr 1fr}.fields{grid-template-columns:1fr}.builder input{font-size:16px}}

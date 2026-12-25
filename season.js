@@ -18,8 +18,8 @@ demoApi('/api/site').then(r=>r.json()).then(s=>{
   }
   for(const p of document.querySelectorAll('.pass-caption p'))if(p.textContent.includes('снег'))p.textContent='У A-frame есть своя терраса с двумя креслами. Возьмите чай и послушайте, как шумят деревья.'
  }
- if(s.visible&&s.banner&&sessionStorage.getItem('dismissed')!==s.banner){
-  const card=createOffer(s.banner,s.theme)
+ if(s.visible&&s.banner&&sessionStorage.getItem('dismissed')!==String(s.design?.revision||s.banner)){
+  const card=createOffer(s.banner,s.theme,false,s.design)
   const anchor=document.querySelector('#winter,.shell-hero,.cabin-pair,.detail')
   if(!anchor)return
   anchor.after(card)

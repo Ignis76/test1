@@ -20,7 +20,7 @@ async function refresh(force=false){
  if(!force&&JSON.stringify(s)===JSON.stringify(state))return
  if(!state||force){
  const f=$('#settings')
- f.theme.value=s.settings.theme;f.banner.value=s.settings.banner;f.visible.checked=s.settings.visible;previewOffer()
+ f.theme.value=s.settings.theme;f.banner.value=s.settings.banner;f.visible.checked=s.settings.visible;loadDesign(s.settings)
  }
  state=s;first??=s.today
  $('main').hidden=$('#exit').hidden=false
@@ -28,7 +28,7 @@ async function refresh(force=false){
  }catch(e){notice(e.message)}
 }
 $('#exit').onclick=()=>{if(confirm('Очистить заявки и настройки демонстрации в этом браузере?')){localStorage.removeItem(demoKey);location.reload()}}
-watchDemo(()=>refresh(true))
+watchDemo(()=>refresh())
 tabs.forEach((b,i)=>b.onclick=()=>{
  tabs.forEach(t=>t.classList.toggle('active',t===b))
  document.querySelectorAll('section').forEach((s,n)=>s.hidden=n!==i)
@@ -75,7 +75,7 @@ $('#now').onclick=()=>{first=state.today;render()}
 async function update(path,data){
  try{await api(path,data);dlg.close();await refresh();notice('Сохранено')}catch(e){notice(e.message)}
 }
-$('#settings').onsubmit=e=>{e.preventDefault();const f=e.target;update('settings',{theme:f.theme.value,visible:f.visible.checked,banner:f.banner.value})}
+
 function modal(html){
  $('#detail').innerHTML=html;dlg.showModal()
 }
@@ -97,9 +97,4 @@ document.onclick=e=>{
  if($('#detail form'))$('#detail form').onsubmit=e=>{e.preventDefault();update('assign',{code:id,unit:+e.target.unit.value})}
  if($('#cancel'))$('#cancel').onclick=()=>{if(confirm('Подтвердить отмену?'))update('cancel',{code:id})}
 }
-function previewOffer(){
- const f=$('#settings')
- $('#offer-preview').replaceChildren(createOffer(f.banner.value.trim()||'Скидка 15% на отдых в будни',f.theme.value,true))
-}
-$('#settings').oninput=previewOffer
 refresh();setInterval(()=>{if(state&&!document.hidden)refresh()},4000)
