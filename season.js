@@ -20,16 +20,9 @@ demoApi('/api/site').then(r=>r.json()).then(s=>{
  }
  if(s.visible&&s.banner&&sessionStorage.getItem('dismissed')!==String(s.design?.revision||s.banner)){
   const card=createOffer(s.banner,s.theme,false,s.design)
-  const anchor=document.querySelector('#winter,.shell-hero,.cabin-pair,.detail')
-  if(!anchor)return
-  anchor.after(card)
-  const wide=matchMedia('(min-width:761px) and (min-height:541px)')
-  function updateOffer(){
-   card.hidden=wide.matches && (anchor.getBoundingClientRect().bottom<innerHeight*.8||!!location.hash&&location.hash!=='#top')
-  }
-  updateOffer()
-  window.addEventListener('scroll',updateOffer,{passive:true})
-  window.addEventListener('resize',updateOffer)
-  window.addEventListener('hashchange',updateOffer)
+  document.body.append(card)
+  window.addEventListener('pageshow',()=>{
+   if(sessionStorage.getItem('dismissed')===String(s.design?.revision||s.banner))card.remove()
+  })
  }
 }).catch(()=>{})

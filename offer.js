@@ -19,7 +19,6 @@ function createOffer(text,theme,preview=false,d={}){
  else{
   const dismiss=()=>{sessionStorage.setItem('dismissed',String(d.revision||text));card.remove()}
   card.querySelector('button').onclick=dismiss
-  card.querySelector('a').onclick=dismiss
  }
  return card
 }
