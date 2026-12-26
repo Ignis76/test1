@@ -4,7 +4,7 @@
   --metal:#f3d7a4;
 }
 .summer #winter { background:#142419 }
-.summer .sky canvas { display:none }
+.summer .sky canvas, .summer .shell-hero canvas { display:none }
 .summer .sky { background:linear-gradient(#002e68,#1558a1 32%) }
 .summer #night {
   aspect-ratio:1;
@@ -23,17 +23,12 @@
 }
 .summer .facts div { background:linear-gradient(145deg,#1b311db3,#2f382a75) }
 .summer .pass-views .pass-peaks img { scale:1; object-position:center }
-.summer .shell-forest {
-  background:linear-gradient(#0e1917,#0b1916ce 32%,#10211edb),url(summer-outside.jpg) center/cover;
-}
-.summer.pine-page .shell-interior {
-  background:linear-gradient(#0e1b19,transparent 45%,#101d19),linear-gradient(90deg,#101d19f5,#152620ad),url(summer-deck.jpg) center/cover;
-}
-.summer #calculate {
+.summer .shell-forest { --faq-view:url(summer-outside.jpg) }
+.summer #calculate::before {
   --room:url(summer-morning.jpg);
   background:linear-gradient(#111d19,transparent 32%,#101d1938 65%,#0e1917),linear-gradient(90deg,#0b1619ba,transparent 85%),var(--room) center/cover;
 }
-.summer.pine-page #calculate { --room:url(summer-inside.jpg) }
+.summer.pine-page #calculate::before { --room:url(summer-inside.jpg) }
 @media(max-width:760px) {
   .summer .sky::after { background:linear-gradient(#061207b8,#10201170 32%,#0c1a0a14 64%,#0a1a0d8c) }
   .summer .shell-landscape img[src$="summer-meadow.jpg"] { object-position:65% center }

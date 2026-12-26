@@ -4,19 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shell House - Lesnoy Pereval</title>
+<link rel="preload" href="assets/tenor.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/manrope.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="icon" href="assets/summit.webp">
-<link rel="stylesheet" href="style.css?v=dfd6b928e044">
-<script src="site.js?v=summer1" defer></script>
-<link rel="stylesheet" href="assets/main.css?v=23049d114b0d"><script src="assets/shell.js?v=inline1" defer></script><link rel="stylesheet" href="assets/header.css?v=classic4"><link rel="stylesheet" href="assets/shell.css?v=0e2d2e7ad3c3"><link rel="stylesheet" href="assets/mobile.css?v=224d2341997e" media="(max-width: 760px)">
+<link rel="stylesheet" href="style.css?v=stable1">
+<script src="site.js?v=stable1" defer></script>
+<link rel="stylesheet" href="assets/main.css?v=motion3"><script src="assets/shell.js?v=motion3" defer></script><link rel="stylesheet" href="assets/header.css?v=classic4"><link rel="stylesheet" href="assets/shell.css?v=motion3"><link rel="stylesheet" href="assets/mobile.css?v=224d2341997e" media="(max-width: 760px)">
 <link rel="stylesheet" href="assets/booking.css?v=cream5">
 <script defer src="booking.js?v=summer1"></script>
-<link rel="stylesheet" href="assets/offer.css?v=sticky2"><script defer src="offer.js?v=summer1"></script><script defer src="season.js?v=summer2"></script><link rel="stylesheet" href="assets/summer.css?v=2"></head>
+<link rel="stylesheet" href="assets/offer.css?v=sticky2"><script defer src="offer.js?v=collection1"></script><script defer src="season.js?v=stable1"></script><link rel="stylesheet" href="assets/summer.css?v=motion3"></head>
 <body id="top" class="cinema shell-page">
 <svg width="0" height="0" style="position:absolute"><symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12H22M13 3L22 12L13 21" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol></svg>
 <header class="mast">
   <div class="mast-side">
     <button id="menu" aria-label="Меню" aria-haspopup="dialog" aria-controls="nav"><i aria-hidden="true"></i><span>Меню</span></button>
-    <a class="section-link" href="houses.html">Домики</a>
+    <a class="section-link" href="index.html#collection">Домики</a>
   </div>
   <a class="brand" aria-label="Lesnoy Pereval - главная" href="index.html"><img src="assets/summit.webp" alt="Lesnoy Pereval"></a>
   <div class="mast-side">
@@ -27,7 +29,7 @@
 <main class="shell-main">
   <section class="shell-hero room-cover" aria-labelledby="shell-title">
     <div class="shell-landscape">
-      <img src="assets/valley.png" alt="Заснеженные домики в горах Алматы" fetchpriority="high">
+      <img data-scene="assets/valley.png" alt="Заснеженные домики в горах Алматы" fetchpriority="high">
     </div>
     <div class="shell-hero-shade"></div>
     <canvas aria-hidden="true"></canvas>
@@ -44,6 +46,7 @@
     <a class="shell-scroll" href="#inside" aria-label="Подробнее о домике"><span>О домике</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </section>
 
+  <div class="shell-story">
   <section class="shell-interior shell-wrap" id="inside">
     <div class="shell-interior-copy" data-shell-reveal>
       <h2>Проснуться<br>над долиной</h2>
@@ -69,33 +72,38 @@
     </div>
     <div class="shell-gallery" id="gallery" data-shell-reveal aria-label="Фотографии Shell House">
       <div class="shell-gallery-stage">
-        <img src="assets/sunrise.png" alt="Спальня с видом на горы" class="is-active" loading="lazy">
-        <img src="assets/hero.png" alt="Архитектура Shell House" loading="lazy">
-        <img src="assets/dawn-moment.jpg" alt="Тихое утро в домике" loading="lazy">
-        <img src="assets/coffee.jpg" alt="Кофе на террасе" loading="lazy">
+        <img data-scene="assets/sunrise.png" alt="Спальня с видом на горы" class="is-active" loading="lazy">
+        <img data-scene="assets/hero.png" alt="Архитектура Shell House" loading="lazy">
+        <img data-scene="assets/dawn-moment.jpg" alt="Тихое утро в домике" loading="lazy">
+        <img data-scene="assets/coffee.jpg" alt="Кофе на террасе" loading="lazy">
         <button class="expand-photo" type="button" aria-label="Открыть фото на весь экран"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
         <div class="shell-gallery-caption"><span id="shell-caption">Спальня с видом на горы</span><span id="shell-counter" aria-live="polite">01 / 04</span></div>
       </div>
       <div class="shell-gallery-nav">
         <button class="shell-round shell-prev" type="button" aria-label="Предыдущее фото"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
         <div class="shell-thumbnails">
-          <button type="button" aria-label="Спальня с видом на горы" aria-pressed="true"><img src="assets/sunrise.png" alt="" loading="lazy"></button>
-          <button type="button" aria-label="Архитектура Shell House" aria-pressed="false"><img src="assets/hero.png" alt="" loading="lazy"></button>
-          <button type="button" aria-label="Тихое утро в домике" aria-pressed="false"><img src="assets/dawn-moment.jpg" alt="" loading="lazy"></button>
-          <button type="button" aria-label="Кофе на террасе" aria-pressed="false"><img src="assets/coffee.jpg" alt="" loading="lazy"></button>
+          <button type="button" aria-label="Спальня с видом на горы" aria-pressed="true"><img data-scene="assets/sunrise.png" alt="" loading="lazy"></button>
+          <button type="button" aria-label="Архитектура Shell House" aria-pressed="false"><img data-scene="assets/hero.png" alt="" loading="lazy"></button>
+          <button type="button" aria-label="Тихое утро в домике" aria-pressed="false"><img data-scene="assets/dawn-moment.jpg" alt="" loading="lazy"></button>
+          <button type="button" aria-label="Кофе на террасе" aria-pressed="false"><img data-scene="assets/coffee.jpg" alt="" loading="lazy"></button>
         </div>
         <button class="shell-round shell-next" type="button" aria-label="Следующее фото"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
       </div>
     </div>
   </section>
 
-  <section class="shell-panorama" aria-label="Вид с террасы">
-    <img src="assets/coffee.jpg" alt="Кофе на террасе с видом на горы" loading="lazy">
+  <section class="shell-panorama shell-wrap" aria-label="Вид с террасы">
+    <div class="terrace-frame" data-shell-reveal><img data-scene="assets/coffee.jpg" alt="Кофе на террасе с видом на горы" loading="lazy"></div>
     <div class="shell-panorama-copy" data-shell-reveal>
+      <svg class="terrace-sun" viewBox="0 0 150 39" aria-hidden="true" fill="none" stroke="currentColor">
+        <path d="M0 30h150M11 30a23 23 0 0 1 46 0M21 37h26M34 0v4M10 8l4 4M58 8l-4 4"/>
+      </svg>
       <h2>Первая чашка<br>на террасе</h2>
       <p>Пока в долине ещё лежит туман, на террасе уже светит солнце. Захватите плед - в горах с утра прохладно.</p>
+      <a class="shell-text-link" href="#calculate">Выбрать даты <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
   </section>
+  </div>
 
   <section class="shell-reservation shell-wrap" id="calculate">
     <div class="shell-date-intro" data-shell-reveal>
@@ -124,7 +132,7 @@
         <span class="other-info">24 м² · 2 гостя · 49 000 ₸ за ночь</span>
         <span class="shell-text-link">Посмотреть домик <svg aria-hidden="true"><use href="#arrow"/></svg></span>
       </div>
-      <div class="other-photo"><img src="assets/af-outside.webp" alt="Дом A-frame в сосновом лесу" loading="lazy"></div>
+      <div class="other-photo"><img data-scene="assets/af-outside.webp" alt="Дом A-frame в сосновом лесу" loading="lazy"></div>
     </div>
   </a>
   </div>
@@ -137,5 +145,5 @@
       <button type="button" aria-label="Вперёд"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
     </div>
   </dialog>
-</main><footer><h2>Lesnoy Pereval</h2><div class="links"><a href="index.html">Главная</a><a href="houses.html">Домики</a><a href="#calculate">Бронирование</a><a href="guide.html">Гостям</a><a href="contacts.html">Контакты</a></div><p>Алматы, Казахстан</p><a href="https://www.instagram.com/lesnoy_pereval/" target="_blank" rel="noopener">Instagram @lesnoy_pereval ↗</a><a class="circle" href="#top" aria-label="Наверх"><svg><use href="#arrow"/></svg></a></footer>
-<dialog id="nav" aria-label="Меню"><button class="close" aria-label="Закрыть">×</button><nav><a href="index.html">Главная</a><a href="houses.html">Домики</a><a href="#calculate">Бронирование</a><a href="guide.html">Гостям</a><a href="contacts.html">Контакты</a><a href="admin.html" target="_blank" rel="noopener">Админка</a></nav><img src="assets/pine.jpg" alt=""></dialog></body></html>
+</main><footer><h2>Lesnoy Pereval</h2><div class="links"><a href="index.html">Главная</a><a href="index.html#collection">Домики</a><a href="#calculate">Бронирование</a><a href="guide.html">Гостям</a><a href="contacts.html">Контакты</a></div><p>Алматы, Казахстан</p><a href="https://www.instagram.com/lesnoy_pereval/" target="_blank" rel="noopener">Instagram @lesnoy_pereval ↗</a><a class="circle" href="#top" aria-label="Наверх"><svg><use href="#arrow"/></svg></a></footer>
+<dialog id="nav" aria-label="Меню"><button class="close" aria-label="Закрыть">×</button><nav><a href="index.html">Главная</a><a href="index.html#collection">Домики</a><a href="#calculate">Бронирование</a><a href="guide.html">Гостям</a><a href="contacts.html">Контакты</a><a href="admin.html" target="_blank" rel="noopener">Админка</a></nav><img data-scene="assets/pine.jpg" alt=""></dialog></body></html>

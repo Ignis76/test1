@@ -1,3 +1,5 @@
+// Let the browser restore a fragment immediately on entry, then smooth in-page links.
+addEventListener('pageshow',()=>requestAnimationFrame(()=>document.documentElement.classList.add('interactive')))
 const nav=document.querySelector('#nav')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 document.querySelector('#menu').onclick=()=>nav.showModal()
@@ -6,6 +8,9 @@ function hideMenu(e){
  nav.classList.add('leaving')
  setTimeout(()=>{nav.close();nav.classList.remove('leaving')},reduced.matches?0:420)
 }
+nav.addEventListener('click',event=>{
+ if(event.target.closest('a[href^="#"]'))nav.close()
+})
 nav.oncancel=hideMenu
 nav.querySelector('button').onclick=hideMenu
 document.querySelectorAll('a[href]').forEach(a=>{
@@ -71,18 +76,36 @@ motion()
 function startSnow(winter,sky,still){
 const canvas=winter.querySelector('canvas'), brush=canvas.getContext('2d')
 let flakes=[],frame=0,previous=0
+function enabled(){
+ return !still.matches&&!document.body.classList.contains('summer')
+}
 function size(){
- const w=canvas.width=sky.clientWidth,h=canvas.height=sky.clientHeight
- flakes=Array.from({length:Math.round(w*h/3100)},()=>{
-  const depth=Math.random()**3
-  return {x:Math.random()*w,y:Math.random()*h,phase:Math.random()*6.28,speed:18+depth*74,r:.45+depth*2.6,alpha:.17+Math.random()*.5}
- })
+ if(!enabled()){
+  cancelAnimationFrame(frame)
+  frame=previous=0
+  brush.clearRect(0,0,canvas.width,canvas.height)
+  return
+ }
+ const w=canvas.clientWidth,h=canvas.clientHeight
+ if(!w||!h)return
+ // Keep the same particles when the mobile address bar changes height.
+ if(w!==canvas.width||h!==canvas.height||!flakes.length){
+  const oldWidth=canvas.width,oldHeight=canvas.height
+  for(const f of flakes){f.x*=w/oldWidth;f.y*=h/oldHeight}
+  canvas.width=w;canvas.height=h
+  const count=Math.round(w*h/3100)
+  flakes.length=Math.min(count,flakes.length)
+  while(flakes.length<count){
+   const depth=Math.random()**3
+   flakes.push({x:Math.random()*w,y:Math.random()*h,phase:Math.random()*6.28,speed:18+depth*74,r:.45+depth*2.6,alpha:.17+Math.random()*.5})
+  }
+ }
  resume()
 }
 function snow(t){
  frame=0
- if(document.body.classList.contains("summer")||still.matches||document.hidden||scrollY>winter.offsetHeight)return
- const dt=Math.min((t-previous)/1000,.055)
+ if(!enabled()||document.hidden||scrollY>=winter.offsetHeight){previous=0;return}
+ const dt=previous?Math.max(0,Math.min((t-previous)/1000,.055)):0
  previous=t
  brush.clearRect(0,0,canvas.width,canvas.height)
  brush.fillStyle='#fff'
@@ -91,6 +114,7 @@ function snow(t){
   f.x+=dt*(Math.sin(t*.001+f.phase)*12+f.speed*.13)
   if(f.y>canvas.height+4)f.y=-4
   if(f.x>canvas.width+5)f.x=-4
+  if(f.x< -5)f.x=canvas.width+4
   brush.globalAlpha=f.alpha
   brush.beginPath()
   brush.arc(f.x,f.y,f.r,0,Math.PI*2)
@@ -98,12 +122,11 @@ function snow(t){
  }
  frame=requestAnimationFrame(snow)
 }
-
 function resume(){
- if(!frame&&!still.matches&&scrollY<=winter.offsetHeight)frame=requestAnimationFrame(snow)
+ if(!frame&&enabled()&&!document.hidden&&scrollY<winter.offsetHeight)frame=requestAnimationFrame(snow)
 }
 addEventListener('resize',size)
-addEventListener('pageshow',resume)
+addEventListener('pageshow',size)
 addEventListener('scroll',resume,{passive:true})
 document.addEventListener('visibilitychange',resume)
 still.addEventListener('change',size)

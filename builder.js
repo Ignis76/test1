@@ -6,7 +6,7 @@ const palettes=[
  ['Терракота','#68392e','#fff4df','#ffe3b0','#46281c']
 ]
 const colors=['paper','ink','buttonColor','buttonText']
-const defaults={layout:'classic',badge:'Спецпредложение',cta:'Выбрать домик',target:'houses.html',position:'right',crop:50,focus:50,zoom:100,photo:'',...Object.fromEntries(colors.map((k,i)=>[k,palettes[0][i+1]]))}
+const defaults={layout:'classic',badge:'Спецпредложение',cta:'Выбрать домик',target:'index.html#collection',position:'right',crop:50,focus:50,zoom:100,photo:'',...Object.fromEntries(colors.map((k,i)=>[k,palettes[0][i+1]]))}
 let photo='',uploadId=0
 editor.innerHTML=`
 <div class="studio-head"><h1>Оформление сайта</h1><a id="checkTheme" target="_blank" rel="noopener">Посмотреть выбранный сезон ↗</a></div>
@@ -23,7 +23,7 @@ editor.innerHTML=`
 <label>Заголовок баннера <small id="count"></small><textarea name="banner" rows="2" maxlength="140" placeholder="Скидка 15% на отдых в будни"></textarea></label>
 <label>Надпись над заголовком <small>Необязательно</small><input name="badge" maxlength="32" placeholder="Например, акция"></label>
 <div class="fields"><label>Текст кнопки<input name="cta" maxlength="28" required></label>
-<label>Куда ведёт кнопка<select name="target"><option value="houses.html">Домики</option><option value="pine.html#calculate">Бронь A-frame</option><option value="dawn.html#calculate">Бронь Shell House</option><option value="contacts.html">Контакты</option></select></label></div>
+<label>Куда ведёт кнопка<select name="target"><option value="index.html#collection">Выбор дома на главной</option><option value="pine.html#calculate">Бронь A-frame</option><option value="dawn.html#calculate">Бронь Shell House</option><option value="contacts.html">Контакты</option></select></label></div>
 </div>
 <div id="panel1" hidden><h3>Вид баннера</h3>
 <div class="layouts">${[['classic','Открытка'],['cover','На фото'],['arch','Арка'],['side','Мини']].map(([v,t])=>`<label><input type="radio" name="layout" value="${v}"><i class="${v}"></i>${t}</label>`).join('')}</div>
@@ -82,6 +82,7 @@ function readDesign(){
 }
 function loadDesign(settings){
  const d={...defaults,...settings.design}
+ if(d.target==='houses.html')d.target=defaults.target
  for(const k in defaults)if(k!=='photo')field(k).value=d[k]
  photo=d.photo
  saved=snapshot()

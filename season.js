@@ -1,5 +1,17 @@
-demoApi('/api/site').then(r=>r.json()).then(s=>{
+async function getSiteSettings(){
+ try{
+  const response=await demoApi('/api/site')
+  if(response.ok)return await response.json()
+ }catch{}
+ return {theme:'winter'}
+}
+getSiteSettings().then(s=>{
 
+ const heroImage=document.querySelector('#night,.shell-landscape img')
+ if(heroImage){
+  const reveal=()=>heroImage.classList.add('scene-loaded')
+  heroImage.addEventListener('load',reveal,{once:true})
+ }
  const preview=new URLSearchParams(location.search).get('season')
  if(preview==='summer'||preview==='winter'){
   s.theme=preview
@@ -28,8 +40,8 @@ demoApi('/api/site').then(r=>r.json()).then(s=>{
    'af-detail.webp':['summer-coffee.jpg','Кофе на террасе'],
    'af-deck.webp':['summer-deck.jpg','Летняя терраса A-frame']
   }
-  for(const img of document.querySelectorAll('img[src]')){
-   let view=views[img.src.split('/').pop()]
+  for(const img of document.querySelectorAll('img[data-scene]')){
+   let view=views[img.dataset.scene.split('/').pop()]
    if(!view)continue
    if(img.closest('.pass-arch'))view=views['af-outside.webp']
    if(img.closest('.pass-peaks'))view=['summer-coffee.jpg','Утро в горах']
@@ -47,8 +59,11 @@ demoApi('/api/site').then(r=>r.json()).then(s=>{
   if(lead)lead.textContent=lead.textContent.replace('заснеженные ветви','верхушки елей')
   const day=document.querySelector('#moment-1 p')
   if(day)day.textContent='На террасе A-frame пахнет нагретым деревом и хвоей. Заварите чай и устройтесь вдвоём в тени елей.'
-  window.dispatchEvent(new Event('resize'))
  }
+ // Resolve each photo once, before the browser requests the seasonal asset.
+ for(const img of document.querySelectorAll('img[data-scene]:not([src])'))img.src=img.dataset.scene
+ document.body.classList.add('season-ready')
+ window.dispatchEvent(new Event('resize'))
  if(s.visible&&s.banner&&sessionStorage.getItem('dismissed')!==String(s.design?.revision||s.banner)){
   const card=createOffer(s.banner,s.theme,false,s.design)
   document.body.append(card)

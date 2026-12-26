@@ -57,7 +57,12 @@ function render(){
  last.parentElement.style.setProperty('--mist-height',Math.max(0,end.top)*0.65+'px')
  const dark=box.bottom>36||end.top<36
  topbar.classList.toggle('light',!dark)
- if(end.top<innerHeight&&end.bottom>0&&!still.matches){
+ if(still.matches){
+  last.firstElementChild.style.removeProperty('translate')
+  last.style.removeProperty('--haze')
+  last.lastElementChild.style.removeProperty('opacity')
+  last.lastElementChild.inert=false
+ }else if(end.top<innerHeight&&end.bottom>0){
   const progress=clamp((innerHeight-find('footer').getBoundingClientRect().top)/innerHeight)
   last.firstElementChild.style.translate='0 '+(-end.top*.12)+'px'
   last.style.setProperty('--haze',progress*24+'px')
@@ -126,8 +131,12 @@ function updateStory(){
    intro.style.setProperty('--drift',(f-.5)*14+'%')
   }
  }
- if(still.matches)drawRoute(.35)
+ if(still.matches){
+  intro.style.removeProperty('--drift')
+  drawRoute(.35)
+ }
  if(!pin.matches){
+  for(const prop of ['--inset','--radius','--pan'])day.style.removeProperty(prop)
   positionSun(momentProgress(active))
   return
  }

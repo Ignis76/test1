@@ -75,7 +75,7 @@
 
 
 
-  if (!motionPreference.matches && 'IntersectionObserver' in window) {
+  if ('IntersectionObserver' in window) {
     const targets = document.querySelectorAll('[data-shell-reveal]');
     const revealObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -96,7 +96,11 @@
 
     function animateScroll() {
       framePending = false;
-      if (motionPreference.matches) return;
+      if (motionPreference.matches) {
+        hero.style.removeProperty('--hero-drift');
+        panorama.style.removeProperty('--panorama-drift');
+        return;
+      }
       const heroBounds = hero.getBoundingClientRect();
       if (heroBounds.bottom > 0) {
         hero.style.setProperty('--hero-drift', Math.min(130, -heroBounds.top * 0.18) + 'px');
@@ -113,6 +117,8 @@
       framePending = true;
       requestAnimationFrame(animateScroll);
     }, { passive: true });
+    motionPreference.addEventListener('change', animateScroll);
+    addEventListener('resize', animateScroll);
     animateScroll();
   }
 })();
