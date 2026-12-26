@@ -16,7 +16,7 @@ async function demoApi(path,options={}){
  const row=orders.find(x=>x.code===d.code)
  if(path==='/api/settings'){
   if(d.visible&&!d.banner.trim())return fail('Введите текст баннера')
-  state.settings={theme:d.theme,banner:d.banner.trim(),visible:d.visible}
+  state.settings={theme:d.theme,banner:d.banner.trim(),visible:d.visible,design:d.design||{}}
  }else if(path==='/api/cancel'){
   if(!row)return fail('Заявка не найдена')
   row.status='cancelled'

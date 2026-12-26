@@ -81,7 +81,7 @@ function size(){
 }
 function snow(t){
  frame=0
- if(still.matches||document.hidden||scrollY>winter.offsetHeight)return
+ if(document.body.classList.contains("summer")||still.matches||document.hidden||scrollY>winter.offsetHeight)return
  const dt=Math.min((t-previous)/1000,.055)
  previous=t
  brush.clearRect(0,0,canvas.width,canvas.height)

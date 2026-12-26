@@ -182,7 +182,7 @@ form.onsubmit=async e=>{
  e.preventDefault()
  if(!end||!ready)return
  if(page==='plan'){
-  $('.trip-room img').src=room.id==='pine'?'assets/af-outside.webp':'assets/dawn-wide.jpg'
+  $('.trip-room img').src=document.body.classList.contains('summer') ? (room.id==='pine'?'assets/summer-outside.jpg':'assets/summer-meadow.jpg') : room.id==='pine'?'assets/af-outside.webp':'assets/dawn-wide.jpg'
   $('.trip-room strong').textContent=room.name
   $('.trip-room small').textContent='До '+room.guests+' гостей · '+room.area+' м² · '+price(room.price)+' за ночь'
   $('#party').replaceChildren(...Array.from({length:room.guests},(_,i)=>new Option((i+1)+(i?' гостя':' гость'),i+1)))

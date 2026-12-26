@@ -30,10 +30,11 @@ async function refresh(force=false){
 $('#exit').onclick=()=>{if(confirm('Очистить заявки и настройки демонстрации в этом браузере?')){localStorage.removeItem(demoKey);location.reload()}}
 watchDemo(()=>refresh())
 tabs.forEach((b,i)=>b.onclick=()=>{
+ if(i===3||location.hash==='#design')history.replaceState(null,'',location.pathname+location.search+(i===3?'#design':''))
  tabs.forEach(t=>t.classList.toggle('active',t===b))
  document.querySelectorAll('section').forEach((s,n)=>s.hidden=n!==i)
 })
-tabs[0].click()
+tabs[location.hash==='#design'?3:0].click()
 const active=x=>['confirmed','block'].includes(x.status)
 const hit=(c,u,d)=>state.orders.find(x=>active(x)&&x.cabin===c&&x.unit===u&&x.arrival<=d&&x.departure>d)
 const title=x=>types[x.cabin]+(x.unit?' №'+x.unit:'')

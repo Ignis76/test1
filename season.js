@@ -1,22 +1,53 @@
 demoApi('/api/site').then(r=>r.json()).then(s=>{
+
+ const preview=new URLSearchParams(location.search).get('season')
+ if(preview==='summer'||preview==='winter'){
+  s.theme=preview
+  // Keep the preview local to this tab's navigation, without saving the theme.
+  document.addEventListener('click',event=>{
+   const link=event.target.closest('a[href]')
+   if(!link||link.getAttribute('href').startsWith('#'))return
+   const url=new URL(link.href)
+   if(url.origin!==location.origin||!/(?:\/|\/(?:index|houses|pine|dawn|contacts|guide)\.html)$/.test(url.pathname))return
+   url.searchParams.set('season',preview)
+   link.href=url.href
+  },true)
+ }
  if(s.theme==='summer'){
   document.body.classList.add('summer')
-  const css=document.createElement('style')
-  css.textContent=`.summer canvas{display:none!important}
-  .summer .sky{background:linear-gradient(#101917ac,#10191733),url(assets/forest.jpg) center/cover}
-  .summer #night{height:126svh;object-fit:cover;mask-image:linear-gradient(transparent 12%,black 42%)}
-  .summer .hero-brand{background:radial-gradient(ellipse 62% 27% at 50% 25%,#071613ab,transparent)}
-  .summer #calculate{background:linear-gradient(#111d19b0,#0b1715bf),url(assets/forest.jpg) center/cover}
-  .summer .mast{--metal:#efcf96}`
-  document.head.append(css)
-  const hero=document.querySelector('#night')
-  if(hero){hero.src='assets/hero.png';hero.alt='Домик в горах Алматы'}
-  for(const img of document.querySelectorAll('.pass-intro img,.pass-scene img,.finale>img,.choices img,.cabin img,.shell-landscape img')){
-   const file=img.getAttribute('src').split('/').pop()
-   const sub={'af-outside.webp':'a-frame.png','af-detail.webp':'a-frame.png','valley.png':'hero.png','sunrise.png':'coffee.jpg','af-deck.webp':'forest.jpg'}[file]
-   if(sub){img.src='assets/'+sub;img.alt='Lesnoy Pereval'}
+  const views={
+   'winter.png':['summer-hero.jpg','Shell House на горном лугу'],
+   'valley.png':['summer-meadow.jpg','Shell House в предгорьях Алматы'],
+   'sunrise.png':['summer-morning.jpg','Панорамное окно Shell House с видом на долину'],
+   'hero.png':['summer-evening.jpg','Shell House в вечернем свете'],
+   'dawn-moment.jpg':['summer-hero.jpg','Терраса Shell House в лучах солнца'],
+   'af-outside.webp':['summer-outside.jpg','A-frame среди зелёных елей'],
+   'coffee.jpg':['summer-coffee.jpg','Кофе на террасе'],
+   'pine.jpg':['summer-evening.jpg','Домики в сумерках'],
+   'af-inside.webp':['summer-inside.jpg','Спальня A-frame с видом на лес'],
+   'af-detail.webp':['summer-coffee.jpg','Кофе на террасе'],
+   'af-deck.webp':['summer-deck.jpg','Летняя терраса A-frame']
   }
-  for(const p of document.querySelectorAll('.pass-caption p'))if(p.textContent.includes('снег'))p.textContent='У A-frame есть своя терраса с двумя креслами. Возьмите чай и послушайте, как шумят деревья.'
+  for(const img of document.querySelectorAll('img[src]')){
+   let view=views[img.src.split('/').pop()]
+   if(!view)continue
+   if(img.closest('.pass-arch'))view=views['af-outside.webp']
+   if(img.closest('.pass-peaks'))view=['summer-coffee.jpg','Утро в горах']
+   if(img.closest('.pass-scene')&&view===views['valley.png'])view=views['hero.png']
+   if(img.closest('.finale'))view=['forest.jpg','Летний вид на домики в лесу']
+   if(img.closest('dialog')&&view===views['af-detail.webp'])view=views['af-outside.webp']
+   img.src='assets/'+view[0]
+   if(img.alt)img.alt=view[1]
+   img.closest('button[aria-label]')?.setAttribute('aria-label',view[1])
+  }
+  const active=document.querySelector('.shell-gallery-stage > img.is-active')
+  const caption=document.querySelector('#shell-caption')
+  if(active&&caption)caption.textContent=active.alt
+  const lead=document.querySelector('.pine-page .shell-lead')
+  if(lead)lead.textContent=lead.textContent.replace('заснеженные ветви','верхушки елей')
+  const day=document.querySelector('#moment-1 p')
+  if(day)day.textContent='На террасе A-frame пахнет нагретым деревом и хвоей. Заварите чай и устройтесь вдвоём в тени елей.'
+  window.dispatchEvent(new Event('resize'))
  }
  if(s.visible&&s.banner&&sessionStorage.getItem('dismissed')!==String(s.design?.revision||s.banner)){
   const card=createOffer(s.banner,s.theme,false,s.design)

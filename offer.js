@@ -10,7 +10,7 @@ function createOffer(text,theme,preview=false,d={}){
  <a class="lp-link" href="houses.html">Выбрать домик<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></a>
  <button type="button" class="lp-close" aria-label="Закрыть предложение"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M1 1l14 14M15 1 1 15" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>`
  card.querySelector('.lp-message').textContent=text
- card.querySelector('img').src=d.photo||('assets/'+(theme==='summer'?'hero.png':'valley.png'))
+ card.querySelector('img').src=d.photo||('assets/'+(theme==='summer'?'summer-meadow.jpg':'valley.png'))
  card.querySelector('.lp-label').textContent=d.badge??'Спецпредложение'
  const link=card.querySelector('a')
  link.firstChild.textContent=d.cta||'Выбрать домик'
