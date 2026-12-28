@@ -7,14 +7,31 @@ async function demoApi(path,options={}){
  const run=()=>{
  const state=JSON.parse(localStorage.getItem(demoKey)||'null')||{orders:[],settings:{theme:'winter',banner:'',visible:false}}
  const {orders,settings}=state
+ state.entries??=[]
  const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Almaty'}).format(new Date())
  const busy=orders.filter(x=>['block','confirmed'].includes(x.status)&&x.departure>today)
  if(path==='/api/site')return send(settings)
- if(path==='/api/rooms')return send({busy,mine:orders.filter(x=>x.phone)})
+ if(path==='/api/rooms')return send({busy,mine:orders.filter(x=>x.phone&&!x.manual)})
  if(path==='/api/admin')return send({...state,today})
  const d=JSON.parse(options.body||'{}')
  const row=orders.find(x=>x.code===d.code)
- if(path==='/api/settings'){
+ if(path==='/api/note'||path==='/api/delete'){
+  const remove=path==='/api/delete'
+  state.notes??={}
+  const result=Crm.change(d,orders,state.entries,state.notes,remove)
+  if(result.error)return fail(result.error)
+  if(remove)orders.splice(orders.indexOf(row),1)
+  if(result.text)state.notes[result.id]=result.text
+  else for(const id of result.clear||[result.id])delete state.notes[id]
+ }else if(path==='/api/manual'){
+  const err=Ledger.booking(d,orders)
+  if(err)return fail(err)
+  orders.unshift({...d,manual:true,wishes:'',status:'confirmed',code:crypto.randomUUID(),created:new Date().toISOString()})
+ }else if(path==='/api/entry'){
+  const err=Ledger.entry(d,orders.find(x=>x.code===d.booking),state.entries,today)
+  if(err)return fail(err)
+  state.entries.unshift({...d,id:crypto.randomUUID()})
+ }else if(path==='/api/settings'){
   if(d.visible&&!d.banner.trim())return fail('Введите текст баннера')
   state.settings={theme:d.theme,banner:d.banner.trim(),visible:d.visible,design:d.design||{}}
  }else if(path==='/api/cancel'){

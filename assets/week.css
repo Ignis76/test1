@@ -1,0 +1,76 @@
+#calendar{padding:clamp(16px,2vw,32px)}
+#calendar #block{color:var(--fir);border:1px solid #ccd9d1;background:#fff;font-weight:600}
+#calendar #block:hover,.week-tools button:hover,.week-jump label:hover{background:#e6efe9}
+.week-tools,.week-switch,.week-jump,.week-jump label,.week-key,.week-key span,.week-house{display:flex;align-items:center;gap:10px}
+.week-tools{justify-content:space-between;margin:16px 0 20px}
+.week-switch button,.week-jump label,.week-jump button{display:grid;place-items:center;height:40px;min-width:40px;padding:0;border-radius:11px;border:1px solid var(--line);background:white;color:var(--fir);margin:0}
+.week-switch button{font:26px/1 Arial}
+.week-jump button{padding:0 18px}
+.week-jump label{position:relative;overflow:hidden}
+.week-jump label:focus-within{outline:2px solid #977344}
+#calendar #jumpDay{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#jumpDay::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+#period{font-size:17px;text-align:center;min-width:212px}
+#weekGrid{display:grid;grid-template-columns:clamp(164px,15vw,227px) repeat(7,minmax(0,1fr));gap:6px;align-items:stretch;font-size:14px}
+.week-head,.week-date,.free-count{display:grid;place-content:center;text-align:center;color:#60776d;font-weight:600}
+.week-head{justify-content:start;padding-left:4px}
+.week-date{font-size:12px;gap:2px;padding:7px 0;text-transform:uppercase;border-radius:12px}
+.week-date strong{font:600 21px Manrope;color:#193932}
+.week-date.weekend,.week-date.weekend strong{color:#976134}
+.week-date.current{background:#183e35;color:#f0d8b1}
+.week-date.current strong{color:white}
+.week-house{padding:7px 0;min-height:62px;font-weight:700}
+.week-house small{display:block;font-weight:400}
+.week-house img{width:46px;height:44px;border-radius:10px;object-fit:cover}
+#weekGrid button{min-width:0;border-radius:10px;overflow:hidden;padding:0 6px;border:1px solid transparent}
+#weekGrid .vacant{background:#f5f7f4;color:#85988e;font:18px Arial}
+#weekGrid .weekend.vacant{background:#f8f5ee}
+#weekGrid .vacant.current{background:#eaf2ec;border-color:#c7dfcf}
+#weekGrid .vacant:hover{background:#d4e9db;color:var(--fir);border-color:#95b7a3}
+#weekGrid .stay{background:#256452;color:white;font-weight:bold}
+#weekGrid .stay:hover{filter:brightness(1.12)}
+#weekGrid .stay.block{color:#6a401a;background:repeating-linear-gradient(135deg,#f4dfbe 0 6px,#f8e6ca 6px 12px)}
+#weekGrid .stay.earlier{border-top-left-radius:2px;border-bottom-left-radius:2px}
+#weekGrid .stay.later{border-top-right-radius:2px;border-bottom-right-radius:2px}
+.stay>*{pointer-events:none;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:inherit}
+.stay small{font-size:11px;opacity:.9;font-weight:400}
+.stay em{display:none;font-style:normal}
+.free-count{display:flex;align-items:center;gap:4px;font-weight:bold;color:var(--fir);padding:10px 0}
+.free-count span{color:#60776d;font-size:12px;font-weight:400}
+.week-key{border-top:1px solid var(--line);margin-top:10px;padding-top:16px;flex-wrap:wrap;gap:16px;font-size:13px}
+.week-key span{gap:6px}
+.week-key span:before{content:"";width:12px;height:12px;border-radius:4px;background:#e7ede8}
+.week-key span:nth-child(2):before{background:#256452}
+.week-key span:nth-child(3):before{background:#f4d8ad}
+.week-key small{margin-left:auto}
+@media(max-width:1150px){.stay.single small{display:none}}
+@media(max-width:800px){
+ #weekGrid{grid-template-columns:108px repeat(7,minmax(0,1fr));gap:4px}
+ .week-house img,.free-count span,.stay small,.stay.single span{display:none}
+ .stay.single em{display:block}
+ .week-house,.week-head{font-size:12px}
+ .week-key small{margin:0}
+}
+@media(max-width:620px){
+ #calendar{padding:14px 9px}
+ #calendar h1{font-size:20px}
+ #calendar #block{padding:9px 6px;font-size:11px}
+ #calendar .row{margin:0 0 12px}
+ .week-tools{flex-wrap:wrap;gap:9px;margin:0 0 10px}
+ .week-switch{width:100%;justify-content:space-between}
+ #period{min-width:0;font-size:14px}
+ .week-jump{width:100%;gap:6px}
+ .week-jump button{flex:1}
+ .week-jump button,.week-jump label,.week-switch button{height:36px;min-width:36px}
+ #weekGrid{grid-template-columns:72px repeat(7,minmax(0,1fr));gap:3px}
+ #weekGrid button{padding:0 2px;border-radius:6px}
+ .week-house{min-height:47px;line-height:1.4}
+ .week-house b{display:block;color:#657c70}
+ .week-house small{display:none}
+ .week-house,.week-head,.week-key{font-size:11px}
+ .week-head{padding:0}
+ .week-date{font-size:10px;border-radius:7px}
+ .week-date strong{font-size:15px}
+ .week-key{gap:9px;justify-content:space-between}
+ .free-count{font-size:12px}
+}

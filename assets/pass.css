@@ -214,3 +214,16 @@
       #3a4842 30%, #5b6862 40%, #808b86 50%, #a4ada9 60%,
       #c3cac7 70%, #d9deda 80%, #e4e8e6 90%, var(--mist) 99%);
 }
+
+/* Safari can expose space below the sticky 100svh scene as its toolbar retracts.
+   Keep the entrance transparent and continue the scene's solid lower edge. */
+@media (min-height:600px) and (prefers-reduced-motion:no-preference) {
+  .day-track {
+    background:linear-gradient(to bottom,transparent 70svh,var(--pine) 99svh);
+  }
+}
+@media (max-width:760px) {
+  .pass-scene { padding-bottom:calc(48px + 32px + 4svh + 22px) }
+  .pass-scene img { translate:none }
+  .pass-scene[aria-hidden=false] img { animation:none }
+}

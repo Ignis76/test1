@@ -5,7 +5,7 @@ async function getSiteSettings(){
  }catch{}
  return {theme:'winter'}
 }
-getSiteSettings().then(s=>{
+getSiteSettings().then(async s=>{
 
  const heroImage=document.querySelector('#night,.shell-landscape img')
  if(heroImage){
@@ -25,6 +25,7 @@ getSiteSettings().then(s=>{
    link.href=url.href
   },true)
  }
+ if(typeof displayPhotos==='function')await displayPhotos(s.theme).catch(console.error)
  if(s.theme==='summer'){
   document.body.classList.add('summer')
   const views={

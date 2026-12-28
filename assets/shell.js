@@ -2,8 +2,8 @@
   const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
   const cover = document.querySelector('.shell-hero');
   const gallery = document.querySelector('.shell-gallery');
-  const photos = [...gallery.querySelectorAll('.shell-gallery-stage > img')];
-  const thumbnails = [...gallery.querySelectorAll('.shell-thumbnails button')];
+  let photos = [...gallery.querySelectorAll('.shell-gallery-stage > img')];
+  let thumbnails = [...gallery.querySelectorAll('.shell-thumbnails button')];
   const caption = gallery.querySelector('#shell-caption');
   const counter = gallery.querySelector('#shell-counter');
   let current = 0;
@@ -15,11 +15,21 @@
       photo.setAttribute('aria-hidden', String(i !== current));
       thumbnails[i].setAttribute('aria-pressed', String(i === current));
     });
+    const strip = thumbnails[current].parentElement;
+    const delta = thumbnails[current].getBoundingClientRect().top - strip.getBoundingClientRect().top;
+    if (delta < 0 || delta + thumbnails[current].offsetHeight > strip.clientHeight) strip.scrollTop += delta;
     caption.textContent = photos[current].alt;
     counter.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(photos.length).padStart(2, '0');
   }
 
-  thumbnails.forEach((button, i) => button.addEventListener('click', () => showPhoto(i)));
+  function bindAlbum(){
+    photos = [...gallery.querySelectorAll('.shell-gallery-stage > img')];
+    thumbnails = [...gallery.querySelectorAll('.shell-thumbnails button')];
+    thumbnails.forEach((button,i)=>button.onclick=()=>showPhoto(i));
+    showPhoto(0);
+  }
+  document.addEventListener('albumready',bindAlbum);
+  bindAlbum();
   gallery.querySelector('.shell-prev').addEventListener('click', () => showPhoto(current - 1));
   gallery.querySelector('.shell-next').addEventListener('click', () => showPhoto(current + 1));
   gallery.addEventListener('keydown', event => {

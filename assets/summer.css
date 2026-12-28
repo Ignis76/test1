@@ -26,7 +26,7 @@
 .summer .shell-forest { --faq-view:url(summer-outside.jpg) }
 .summer #calculate::before {
   --room:url(summer-morning.jpg);
-  background:linear-gradient(#111d19,transparent 32%,#101d1938 65%,#0e1917),linear-gradient(90deg,#0b1619ba,transparent 85%),var(--room) center/cover;
+  background:linear-gradient(#111d19,transparent 32%,#101d1938 65%,#0e1917),linear-gradient(90deg,#0b1619ba,transparent 85%),var(--booking-photo,var(--room)) center/cover;
 }
 .summer.pine-page #calculate::before { --room:url(summer-inside.jpg) }
 @media(max-width:760px) {

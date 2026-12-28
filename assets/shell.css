@@ -458,7 +458,7 @@
 .shell-reservation::before {
   background: linear-gradient(180deg,#111d19, transparent 30%, #101d1938 60%,#0e1917),
               linear-gradient(90deg,#0b1619ad,transparent 80%),
-              url("sunrise.png") 36% center / cover;
+              var(--booking-photo,url("sunrise.png")) 36% center / cover;
 }
 .shell-page main .shell-date-intro h2 { color: #fff6e6; font-size: clamp(52px,6.6vw,117px); }
 .shell-date-intro { text-shadow: 0 3px 18px #0009; }
@@ -533,7 +533,7 @@
 .pine-page .shell-reservation::before {
   background: linear-gradient(180deg,#111d19,transparent 40%,#0e1917),
               linear-gradient(90deg,#0b1916ba,transparent),
-              url("af-inside.webp") center / cover;
+              var(--booking-photo,url("af-inside.webp")) center / cover;
 }
 .pine-page .shell-interior-copy h2::before { content: none; }
 .expand-photo svg, .viewer-close, .viewer-controls button {
