@@ -25,7 +25,6 @@ slot.innerHTML=`<section class="sheet" aria-labelledby="headline">
 <label class="full">Пожелания (необязательно)<textarea lang="ru" spellcheck="true" id="wishes" rows="2" maxlength="500" placeholder="Например, приедем с питомцем"></textarea></label>
 </div>
 <div class="bill"><div><span id="rate"></span><span id="subtotal"></span></div><div>Дополнительные сборы<span>0 ₸</span></div></div>
-<label class="permission"><input type="checkbox" id="consent" required><span>Согласен сохранить демонстрационную заявку только в этом браузере. Используйте вымышленные данные.</span></label>
 </fieldset>
 <div id="sum" aria-live="polite"></div>
 <p role="alert"></p>
@@ -199,7 +198,7 @@ form.onsubmit=async e=>{
  sending=true
  draw()
  try{
-  const data={consent:$('#consent').checked,cabin:room.id,guestName:guestName.value.trim(),phone:phone.value.trim(),wishes:$('#wishes').value.trim(),arrival:start,departure:end,guests:Number(guests.value)}
+  const data={cabin:room.id,guestName:guestName.value.trim(),phone:phone.value.trim(),wishes:$('#wishes').value.trim(),arrival:start,departure:end,guests:Number(guests.value)}
   const res=await demoApi('/api/request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
   if(!res.ok){
    const msg=(await res.json()).error

@@ -84,7 +84,7 @@
  .sheet .action{letter-spacing:.03em;padding:0 10px}
 }
 #contacts{margin:0;padding:0;border:0;min-width:0}
-.trip-room,.trip-grid,.bill,.bill div,#contacts .permission{display:flex;align-items:center;gap:14px}
+.trip-room,.trip-grid,.bill,.bill div{display:flex;align-items:center;gap:14px}
 .trip-room{padding-bottom:18px;border-bottom:1px solid var(--rule)}
 .trip-room img{width:76px;height:76px;object-fit:cover;border-radius:12px}
 .trip-room strong{font:24px Tenor}
@@ -100,8 +100,6 @@
 #contacts ::placeholder{color:#81776b}
 .bill{display:grid;font:14px Manrope;gap:8px;padding:16px 0;border-block:1px solid var(--rule)}
 .bill div{justify-content:space-between}
-#contacts .permission{align-items:start;font-size:12px;line-height:1.55;gap:10px;margin-top:16px;color:#675c50}
-#contacts #consent{width:19px;height:19px;flex:none;margin:0;accent-color:var(--bronze)}
 .review #sum{font:21px Tenor}
 .ticket{overflow-wrap:anywhere}
 @media(max-width:420px){
