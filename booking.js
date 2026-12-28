@@ -20,9 +20,9 @@ slot.innerHTML=`<section class="sheet" aria-labelledby="headline">
 <div class="trip-grid">
 <button type="button" class="edit"><span>Заезд<b id="arrival"></b></span><span>Выезд<b id="departure"></b></span><u>Изменить даты</u></button>
 <label>Гости<select id="party"></select></label>
-<label>Ваше имя<input id="guestName" autocomplete="given-name" placeholder="Имя" maxlength="80" required></label>
-<label class="full">Номер телефона<input type="tel" id="phone" autocomplete="tel" placeholder="+7 (___) ___-__-__" maxlength="25" required></label>
-<label class="full">Пожелания (необязательно)<textarea id="wishes" rows="2" maxlength="500" placeholder="Например, приедем с питомцем"></textarea></label>
+<label>Ваше имя<input spellcheck="false" id="guestName" autocomplete="given-name" placeholder="Имя" maxlength="80" required></label>
+<label class="full">Номер телефона<input spellcheck="false" type="tel" id="phone" autocomplete="tel" placeholder="+7 (___) ___-__-__" maxlength="25" required></label>
+<label class="full">Пожелания (необязательно)<textarea lang="ru" spellcheck="true" id="wishes" rows="2" maxlength="500" placeholder="Например, приедем с питомцем"></textarea></label>
 </div>
 <div class="bill"><div><span id="rate"></span><span id="subtotal"></span></div><div>Дополнительные сборы<span>0 ₸</span></div></div>
 <label class="permission"><input type="checkbox" id="consent" required><span>Согласен сохранить демонстрационную заявку только в этом браузере. Используйте вымышленные данные.</span></label>

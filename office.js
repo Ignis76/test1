@@ -103,7 +103,7 @@ function manualBooking(key='dawn1',date=state.today){
  modal(`<h2>Добавить бронь</h2><p>Дом будет занят сразу после сохранения.</p><form>
  <label>Дом<select name="house">${houseOptions()}</select></label>
  <div class="fields"><label>Заезд<input required type="date" name="arrival" value="${date}"></label><label>Выезд<input required type="date" name="departure" value="${add(date,1)}"></label></div>
- <label>Имя гостя<input required name="guestName" maxlength="80"></label>
+ <label>Имя гостя<input spellcheck="false" required name="guestName" maxlength="80"></label>
  <label>Телефон<input required type="tel" name="phone" maxlength="25" placeholder="+7"></label>
  <div class="fields"><label>Гости<select name="guests"><option>2</option><option>1</option></select></label>
  <label>Стоимость, ₸<input required type="number" min="1" max="10000000000" name="total"></label></div>
@@ -134,7 +134,7 @@ function record(kind,order){
  <small id="remaining"></small>
  <div class="fields"><label>Дата<input required type="date" name="date" max="${state.today}" value="${state.today}"></label>
  <label>Сумма, ₸<input required type="number" min="1" max="10000000000" name="sum"></label></div>
- <label>${expense?'Назначение расхода':'Комментарий (необязательно)'}<input name="note" maxlength="160" ${expense?'required placeholder="Например, уборка"':''}></label>
+ <label>${expense?'Назначение расхода':'Комментарий (необязательно)'}<input lang="ru" spellcheck="true" name="note" maxlength="160" ${expense?'required placeholder="Например, уборка"':''}></label>
  <button>Записать</button></form>`)
  const f=$('#detail form')
  if(expense)f.source.value=key

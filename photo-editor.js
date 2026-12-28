@@ -88,7 +88,7 @@ function draw(){
   }
   const card=document.createElement('div')
   card.className='shot'
-  card.innerHTML='<img alt=""><b></b><input maxlength="90" placeholder="Подпись к фото" aria-label="Подпись к фото"><div></div>'
+  card.innerHTML='<img alt=""><b></b><input lang="ru" spellcheck="true" maxlength="90" placeholder="Подпись к фото" aria-label="Подпись к фото"><div></div>'
   card.querySelector('img').src=item.src
   card.querySelector('b').textContent=gallery?'Фото '+(i-2):(home?Albums.banners:Albums.slots)[i]
   const input=card.querySelector('input')

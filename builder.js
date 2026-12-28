@@ -20,9 +20,9 @@ editor.innerHTML=`
 <div class="tools">
 <div class="tool-tabs" role="group" aria-label="Настройки баннера">${['Текст','Макет','Фото','Цвета'].map((name,i)=>`<button type="button" aria-pressed="${!i}" aria-controls="panel${i}">${name}</button>`).join('')}</div>
 <div id="panel0">
-<label>Заголовок баннера <small id="count"></small><textarea name="banner" rows="2" maxlength="140" placeholder="Скидка 15% на отдых в будни"></textarea></label>
-<label>Надпись над заголовком <small>Необязательно</small><input name="badge" maxlength="32" placeholder="Например, акция"></label>
-<div class="fields"><label>Текст кнопки<input name="cta" maxlength="28" required></label>
+<label>Заголовок баннера <small id="count"></small><textarea lang="ru" spellcheck="true" name="banner" rows="2" maxlength="140" placeholder="Скидка 15% на отдых в будни"></textarea></label>
+<label>Надпись над заголовком <small>Необязательно</small><input lang="ru" spellcheck="true" name="badge" maxlength="32" placeholder="Например, акция"></label>
+<div class="fields"><label>Текст кнопки<input lang="ru" spellcheck="true" name="cta" maxlength="28" required></label>
 <label>Куда ведёт кнопка<select name="target"><option value="index.html#collection">Выбор дома на главной</option><option value="pine.html#calculate">Бронь A-frame</option><option value="dawn.html#calculate">Бронь Shell House</option><option value="contacts.html">Контакты</option></select></label></div>
 </div>
 <div id="panel1" hidden><h3>Вид баннера</h3>

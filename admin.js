@@ -62,7 +62,7 @@ function modal(html){
 $('#close').onclick=()=>dlg.close()
 function block(c='dawn',u=1,d=state.today){
  if(d<state.today)return notice('Выберите будущие даты')
- modal('<h2>Закрыть даты</h2><form><label>Домик<select name="house">'+Object.keys(types).flatMap(k=>units.map(n=>'<option value="'+k+n+'">'+types[k]+' №'+n+'</option>')).join('')+'</select></label><label>С<input name="arrival" type="date" required min="'+state.today+'" value="'+d+'"></label><label>До (день выезда)<input name="departure" type="date" required value="'+add(d,1)+'"></label><label>Причина<input name="wishes" maxlength="150" placeholder="Например, ремонт"></label><button>Закрыть даты</button></form>')
+ modal('<h2>Закрыть даты</h2><form><label>Домик<select name="house">'+Object.keys(types).flatMap(k=>units.map(n=>'<option value="'+k+n+'">'+types[k]+' №'+n+'</option>')).join('')+'</select></label><label>С<input name="arrival" type="date" required min="'+state.today+'" value="'+d+'"></label><label>До (день выезда)<input name="departure" type="date" required value="'+add(d,1)+'"></label><label>Причина<input lang="ru" spellcheck="true" name="wishes" maxlength="150" placeholder="Например, ремонт"></label><button>Закрыть даты</button></form>')
  const f=$('#detail form');f.house.value=c+u
  f.onsubmit=e=>{e.preventDefault();const data=Object.fromEntries(new FormData(f));update('block',{...data,cabin:data.house.slice(0,-1),unit:+data.house.at(-1)})}
 }

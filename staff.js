@@ -8,7 +8,7 @@ function setupStaff(){
   const form=document.createElement('form')
   form.className='staff-filter'
   form.innerHTML=`
-   <label>Поиск<input type="search" name="query" placeholder="Имя, телефон, заметка"></label>
+   <label>Поиск<input spellcheck="false" type="search" name="query" placeholder="Имя, телефон, заметка"></label>
    <label>Статус<select name="status"><option value="">Все статусы</option>${Object.entries(labels).filter(([k])=>!isGuest||k!=='block').map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')}</select></label>
    <label>Дом<select name="house"><option value="">Все дома</option><option value="pine">Все A-frame</option><option value="dawn">Все Shell House</option>${houseOptions()}</select></label>
    <label>Оплата<select name="pay"><option value="">Все варианты</option><option value="due">Есть долг</option><option value="part">Частичная</option><option value="full">Полная</option><option value="none">Без оплаты</option></select></label>
@@ -66,7 +66,7 @@ function memoEditor(x,scope){
  const guest=scope==='guest',before=staffNote(x,scope)
  const wrap=document.createElement('div')
  wrap.className='memo-editor'
- wrap.innerHTML='<label>Заметка персонала '+(guest?'о госте':'к заявке')+'<textarea rows="3" maxlength="1000" placeholder="'+(guest?'Предпочтения гостя':'Что учесть при заезде')+'"></textarea></label><button class="primary" disabled>Сохранить заметку</button>'
+ wrap.innerHTML='<label>Заметка персонала '+(guest?'о госте':'к заявке')+'<textarea lang="ru" spellcheck="true" rows="3" maxlength="1000" placeholder="'+(guest?'Предпочтения гостя':'Что учесть при заезде')+'"></textarea></label><button class="primary" disabled>Сохранить заметку</button>'
  const input=wrap.querySelector('textarea'),save=wrap.querySelector('button')
  input.value=before
  input.oninput=()=>{
