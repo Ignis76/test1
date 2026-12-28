@@ -152,16 +152,46 @@ function record(kind,order){
   update('entry',{kind,cabin:x.cabin,unit:x.unit,booking:x.code||'',amount:+f.sum.value,date:f.date.value,note:f.note.value})
  }
 }
+const paymentLabels={unpaid:'Без оплаты',partial:'Частично',paid:'Оплачено'}
+const paymentMarks={unpaid:'',partial:'◐',paid:'✓'}
+function paymentState(x,paid=netPaid(x)){
+ return paid>=x.total?'paid':paid>0?'partial':'unpaid'
+}
+function paymentTag(x){
+ if(x.status!=='confirmed')return ''
+ const key=paymentState(x)
+ return '<b class="pay-tag '+key+'">'+(paymentMarks[key]?paymentMarks[key]+' ':'')+paymentLabels[key]+'</b>'
+}
 function paymentControls(x){
  if(!x.phone||!x.unit)return
- const paid=netPaid(x)
- $('#detail').insertAdjacentHTML('beforeend','<div class="account"><b>Оплачено '+amount(paid)+'</b><p>'+(x.status==='confirmed'?'Остаток '+amount(x.total-paid):'Бронь отменена. Проверьте возврат оплаты.')+'</p></div>')
+ const paid=netPaid(x),remaining=x.total-paid,confirmed=x.status==='confirmed'
+ const account=document.createElement('div')
+ account.className='account'
+ account.innerHTML='<div class="pay-heading"><strong>Оплата брони</strong>'+paymentTag(x)+'</div>'+
+ '<div class="pay-values"><div>Внесено<b>'+amount(paid)+'</b></div>'+
+ (confirmed?'<div>Осталось<b>'+amount(remaining)+'</b></div>':'')+'</div>'+
+ (confirmed?'<progress aria-label="Оплаченная часть" value="'+paid+'" max="'+x.total+'"></progress>':paid?'<p>Бронь отменена. Проверьте возврат оплаты.</p>':'')
+ $('#detail').append(account)
+ if(confirmed&&remaining>0){
+  const settle=document.createElement('button')
+  settle.className='primary settle'
+  settle.textContent='✓ Оплачено'
+  settle.onclick=async()=>{
+   if(settle.disabled||!confirm('Записать оплату '+amount(remaining)+' за '+title(x)+' от '+fmt(state.today)+'? Сумма попадёт в аналитику.'))return
+   settle.disabled=true
+   try{
+    await update('entry',{kind:'payment',cabin:x.cabin,unit:x.unit,booking:x.code,amount:remaining,date:state.today,note:''})
+   }finally{settle.disabled=false}
+  }
+  account.append(settle)
+ }
  for(const [kind,name] of [['payment','Внести оплату'],['refund','Возврат']]){
-  if(kind==='payment'&&(paid>=x.total||x.status!=='confirmed')||kind==='refund'&&!paid)continue
+  if(kind==='payment'&&(remaining<=0||!confirmed)||kind==='refund'&&!paid)continue
   const button=document.createElement('button')
   button.textContent=name;button.onclick=()=>record(kind,x)
-  $('.account').append(button)
+  account.append(button)
  }
+ if(confirmed&&remaining>0)account.insertAdjacentHTML('beforeend','<small>«Оплачено» закроет остаток сегодня. Для другой суммы или даты нажмите «Внести оплату».</small>')
 }
 function cellActions(c,u,d){
  modal('<h2>'+types[c]+' №'+u+'</h2><p>'+fmt(d)+'</p><button id="newStay" class="primary">Добавить бронь</button><button id="hold">Закрыть даты</button>')

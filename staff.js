@@ -53,14 +53,14 @@ function staffList(isGuest){
  $(isGuest?'#people':'#orders').innerHTML=found.map(a=>{
   const x=a[0],identity='<div><b>'+esc(x.guestName)+'</b><small>'+esc(x.phone)+'</small>'+previewNote(x,isGuest?'guest':'order')+'</div>'
   if(isGuest)return '<article>'+identity+'<div>Всего заявок: '+a.length+'<small>Брони на '+amount(confirmedTotal(a))+'</small></div><div>К оплате '+amount(a.reduce((n,o)=>n+debt(o),0))+'</div><button data-person="'+x.code+'">Карточка ↗</button></article>'
-  return '<article>'+identity+'<div>'+title(x)+'<small>'+range(x)+'</small></div><div><b class="tag '+x.status+'">'+labels[x.status]+'</b><small>'+(x.total?amount(x.total)+(x.status==='confirmed'?' · остаток '+amount(debt(x)):''):'')+'</small><small>'+new Date(x.created).toLocaleString('ru')+'</small></div><button data-id="'+x.code+'">Открыть ↗</button></article>'
+  return '<article>'+identity+'<div>'+title(x)+'<small>'+range(x)+'</small></div><div><b class="tag '+x.status+'">'+labels[x.status]+'</b> '+paymentTag(x)+'<small>'+(x.total?amount(x.total)+(x.status==='confirmed'&&debt(x)>0?' · остаток '+amount(debt(x)):''):'')+'</small><small>'+new Date(x.created).toLocaleString('ru')+'</small></div><button data-id="'+x.code+'">Открыть ↗</button></article>'
  }).join('')||'<p>'+(v.start&&v.end&&v.start>v.end?'Проверьте диапазон дат':groups.size?'Нет совпадений. Измените фильтры.':isGuest?'Гостей пока нет':'Заявок пока нет')+'</p>'
 }
 function showPerson(x){
  const a=state.orders.filter(o=>Crm.phone(o)===Crm.phone(x))
  modal('<small>Карточка гостя</small><h2>'+esc(x.guestName)+'</h2><p>'+esc(x.phone)+'</p><b>Все брони на '+amount(confirmedTotal(a))+'</b>')
  memoEditor(x,'guest')
- $('#detail').insertAdjacentHTML('beforeend','<h2>Все заявки</h2>'+a.map(o=>'<button class="history-item" data-id="'+o.code+'">'+title(o)+' · '+labels[o.status]+' ↗<br>'+range(o)+' · '+amount(o.total)+'</button>').join(''))
+ $('#detail').insertAdjacentHTML('beforeend','<h2>Все заявки</h2>'+a.map(o=>'<button class="history-item" data-id="'+o.code+'">'+title(o)+' · '+labels[o.status]+' '+paymentTag(o)+' ↗<br>'+range(o)+' · '+amount(o.total)+'</button>').join(''))
 }
 function memoEditor(x,scope){
  const guest=scope==='guest',before=staffNote(x,scope)

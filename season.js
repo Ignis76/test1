@@ -5,6 +5,10 @@ async function getSiteSettings(){
  }catch{}
  return {theme:'winter'}
 }
+// Keep the offer dismissed across internal navigation until the visitor reloads.
+if(performance.getEntriesByType('navigation')[0]?.type==='reload'){
+ try{sessionStorage.removeItem('dismissed')}catch{}
+}
 getSiteSettings().then(async s=>{
 
  const heroImage=document.querySelector('#night,.shell-landscape img')

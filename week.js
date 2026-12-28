@@ -26,8 +26,10 @@ function renderWeek(){
    let j=i
    while(j<7&&slots[j]===x)available[j++]--
    const blocked=x.status==='block',caption=blocked?'Закрыто':x.guestName
-   const info=safe(name+', '+caption+', '+range(x))
-   grid+='<button data-id="'+x.code+'" title="'+info+'" aria-label="'+info+'" style="grid-column:span '+(j-i)+'" class="stay '+x.status+(j-i===1?' single':'')+(x.arrival<first?' earlier':'')+(x.departure>add(end,1)?' later':'')+'"><span>'+esc(caption)+'</span><small>'+fmt(x.arrival).slice(0,5)+' - '+fmt(x.departure).slice(0,5)+'</small><em>'+esc(blocked?'×':caption.trim().charAt(0))+'</em></button>'
+   const key=blocked?'':paymentState(x)
+   const info=safe(name+', '+caption+', '+range(x)+(blocked?'':', '+paymentLabels[key]+', остаток '+amount(debt(x))))
+   const badge=blocked?'':'<strong class="stay-pay">'+(paymentMarks[key]?'<i>'+paymentMarks[key]+'</i>':'')+'<span>'+paymentLabels[key]+'</span></strong>'
+   grid+='<button data-id="'+x.code+'" title="'+info+'" aria-label="'+info+'" style="grid-column:span '+(j-i)+'" class="stay '+x.status+' '+key+(j-i===1?' single':'')+(x.arrival<first?' earlier':'')+(x.departure>add(end,1)?' later':'')+'"><span>'+esc(caption)+'</span><small>'+fmt(x.arrival).slice(0,5)+' - '+fmt(x.departure).slice(0,5)+'</small><em>'+esc(blocked?'×':caption.trim().charAt(0))+'</em>'+badge+'</button>'
    i=j
   }
  }

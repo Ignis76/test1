@@ -40,8 +40,8 @@
 .week-key{border-top:1px solid var(--line);margin-top:10px;padding-top:16px;flex-wrap:wrap;gap:16px;font-size:13px}
 .week-key span{gap:6px}
 .week-key span:before{content:"";width:12px;height:12px;border-radius:4px;background:#e7ede8}
-.week-key span:nth-child(2):before{background:#256452}
-.week-key span:nth-child(3):before{background:#f4d8ad}
+
+
 .week-key small{margin-left:auto}
 @media(max-width:1150px){.stay.single small{display:none}}
 @media(max-width:800px){
@@ -73,4 +73,37 @@
  .week-date strong{font-size:15px}
  .week-key{gap:9px;justify-content:space-between}
  .free-count{font-size:12px}
+}
+
+/* Use the same payment colours in the calendar and booking details. */
+.unpaid{--tone:#e2ecf9;--on-tone:#25476e;--edge-tone:#bbd1e8}
+.partial{--tone:#ffe6b2;--on-tone:#74430d;--edge-tone:#e9be67}
+.paid{--tone:#1c6351;--on-tone:white;--edge-tone:#1c6351}
+#weekGrid .stay.confirmed,.pay-tag,.week-key span[class]:not(.closed):before{
+ background:var(--tone);color:var(--on-tone);border:1px solid var(--edge-tone)
+}
+#weekGrid .stay.confirmed{container-type:inline-size;min-height:68px;padding:3px 2px}
+#weekGrid .stay.confirmed:hover{filter:none;box-shadow:inset 0 0 0 2px currentColor}
+#weekGrid .stay.block,.week-key .closed:before{color:#59534e;background:repeating-linear-gradient(135deg,#e4e0db 0 5px,#f1efec 5px 10px)}
+.stay-pay{font:700 11px Manrope;display:flex;align-items:center;justify-content:center;gap:4px}
+.stay-pay i{font:700 14px/1.15 Arial}
+.stay-pay *,.history-item .pay-tag{pointer-events:none}
+@container (max-width:150px){.stay.confirmed small{display:none}}
+@container (max-width:85px){.stay-pay span{display:none}.stay-pay i{font-size:17px}}
+@container (max-width:48px){.stay.confirmed>span{display:none}.stay.confirmed em{display:block}}
+.pay-tag{display:inline-flex;font-size:12px;padding:4px 9px;border-radius:20px;white-space:nowrap}
+#detail .account{border:1px solid var(--line);padding:14px;border-radius:14px;margin:12px 0;background:#fafbf7}
+.pay-heading,.pay-values{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.pay-values{margin-top:16px;font-size:12px;color:#58695e}
+.pay-values div:last-child:not(:first-child){text-align:right}
+.pay-values b{display:block;font-size:17px;color:#19382f}
+.account progress{display:block;width:100%;height:6px;margin:12px 0;background:#e4e9e2;border:0;border-radius:6px;overflow:hidden;accent-color:#247059}
+.account progress::-webkit-progress-bar{background:#e4e9e2}
+.account progress::-webkit-progress-value{background:#247059}
+#detail .account button{font-size:13px;padding:10px 12px}
+.account small{display:block;margin-top:6px}
+@media(max-width:620px){
+ #weekGrid .stay.confirmed{min-height:48px}
+ .week-key{justify-content:flex-start;gap:8px 13px}
+ .week-key span{gap:4px}
 }

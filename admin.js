@@ -76,7 +76,12 @@ document.onclick=e=>{
  const free=units.filter(u=>!state.orders.some(y=>active(y)&&x.cabin===y.cabin&&y.unit===u&&y.arrival<x.departure&&x.arrival<y.departure))
  modal('<small>'+labels[x.status]+'</small><h2>'+esc(x.guestName)+'</h2><p>'+esc(x.phone)+'</p><b>'+title(x)+'</b><p>'+range(x)+(x.phone?'<br>Гостей: '+x.guests+' · '+amount(x.total):'')+'</p><p>'+esc(x.wishes)+'</p>'+(x.status==='new'?(free.length&&x.arrival>=state.today?'<form><label>Свободные домики<select name="unit">'+free.map(n=>'<option value="'+n+'">'+types[x.cabin]+' №'+n+'</option>').join('')+'</select></label><button>Подтвердить бронь</button></form>':'<p>Нет доступных домов на эти даты</p>'):'')+(x.status!=='cancelled'?'<button id="cancel">'+(x.status==='block'?'Открыть даты':'Отменить')+'</button>':''))
  if($('#detail form'))$('#detail form').onsubmit=e=>{e.preventDefault();update('assign',{code:id,unit:+e.target.unit.value})}
- paymentControls(x);staffDetails(x)
+ paymentControls(x)
+ if(x.status==='confirmed'&&$('#cancel')){
+  $('#cancel').textContent='Отменить бронь'
+  $('#detail').append($('#cancel'))
+ }
+ staffDetails(x)
  if($('#cancel'))$('#cancel').onclick=()=>{if(confirm(netPaid(x)>0?'Оплата останется в журнале. Возврат нужно внести отдельно. Отменить бронь?':'Подтвердить отмену?'))update('cancel',{code:id})}
 }
 setupOffice()
